@@ -445,7 +445,7 @@ h3 {
 .pp-actions {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: stretch;
   gap: 10px;
 }
 
