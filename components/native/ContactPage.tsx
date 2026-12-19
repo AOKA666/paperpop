@@ -12,7 +12,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath="/contact/" />
-      <main>
+      <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <ContactForm t={t} />
         </HeroTool>

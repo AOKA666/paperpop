@@ -821,6 +821,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
             <button
               type="button"
               className="ss-primary pp-download"
+              data-shipsite-export="gif"
               aria-disabled={!hasFrames || undefined}
               aria-busy={progress ? true : undefined}
               onClick={() => {

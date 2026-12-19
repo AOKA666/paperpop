@@ -100,13 +100,40 @@ h3 {
   color: var(--text);
 }
 
+/* First Tab stop on every page: jumps past the header to the content. */
+.ss-skip {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+}
+.ss-skip:focus {
+  position: fixed;
+  left: 16px;
+  top: 16px;
+  z-index: 100;
+  padding: 10px 16px;
+  background: var(--surface);
+  color: var(--text);
+  border: 2px solid var(--secondary);
+  border-radius: var(--radius-control);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.pp-updated {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
 .pp-select {
   appearance: none;
   width: 100%;
   min-width: 0;
   min-height: 44px;
   padding: 10px 36px 10px 12px;
-  border: 1px solid var(--line);
+  /* Field boundary must read at 3:1 on the paper surface (WCAG 1.4.11);
+     --line is 1.64:1, so the quiet controls use the darker graphite. */
+  border: 1px solid var(--text-muted);
   border-radius: var(--radius-control);
   background-color: var(--surface);
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2326312c' stroke-width='2'/%3E%3C/svg%3E");
@@ -410,7 +437,8 @@ h3 {
   min-height: 44px;
   min-width: 0;
   text-align: center;
-  border: 1px solid var(--line);
+  /* Same 3:1 field boundary as .pp-select (WCAG 1.4.11). */
+  border: 1px solid var(--text-muted);
   border-radius: var(--radius-control);
   background: #fffdf8;
   font: inherit;

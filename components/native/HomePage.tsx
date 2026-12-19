@@ -69,10 +69,14 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
-      <main>
+      <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <PencilTestBench t={t} />
         </HeroTool>
+        <p className="pp-updated">
+          Last updated:{" "}
+          {new Intl.DateTimeFormat("en", { dateStyle: "long" }).format(new Date())}
+        </p>
         {body.map(render)}
         {content.faq && content.faq.length > 0 ? (
           <Section id="faq" title={t.faqTitle}>

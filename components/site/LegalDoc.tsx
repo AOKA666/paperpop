@@ -21,7 +21,7 @@ export default function LegalDoc({
   return (
     <>
       <SiteHeader config={config} currentPath={path} />
-      <main className="ss-container pp-doc">
+      <main id="main" className="ss-container pp-doc">
         <h1>{content.h1}</h1>
         <p className="pp-doc-lead">{inline(content.heroText)}</p>
         {content.sections.map((section) => (
