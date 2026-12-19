@@ -1,45 +1,627 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
-/* This site's stylesheet. It is the site's own file: its engineer writes the
-   look here (the :root colour, font, radius and motion values, the base
-   styles, anything else). The geometry is the platform's: app/frame.css
-   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
-   page's lines, the spacing and type scale and the control sizes, and the
-   line above adds its names beside Tailwind's own (p-group, gap-related,
-   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
-   radius utilities after the site's CSS variables (bg-accent → var(--accent),
-   rounded-control → var(--radius-control), …); a variable the site does not
-   define paints nothing. Rename, extend or delete it as the design needs. */
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
   --color-surface-alt: var(--surface-alt);
-  --color-foreground: var(--text);
-  --color-muted: var(--text-muted);
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
   --color-on-accent: var(--on-accent);
   --color-accent-soft: var(--accent-soft);
   --color-accent-line: var(--accent-line);
-  --color-secondary: var(--secondary);
-  --color-secondary-ink: var(--secondary-ink);
-  --color-secondary-soft: var(--secondary-soft);
-  --color-secondary-line: var(--secondary-line);
-  --color-ok: var(--ok);
-  --color-warn: var(--warn);
-  --color-bad: var(--bad);
-  --color-ok-ink: var(--ok-ink);
-  --color-warn-ink: var(--warn-ink);
-  --color-bad-ink: var(--bad-ink);
-  --color-ok-soft: var(--ok-soft);
-  --color-warn-soft: var(--warn-soft);
-  --color-bad-soft: var(--bad-soft);
-  --color-ok-line: var(--ok-line);
-  --color-warn-line: var(--warn-line);
+  --color-good-line: var(--good-line);
   --color-bad-line: var(--bad-line);
 
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
+}
+
+/* Paperpop's own tokens — the animator's desk: warm paper, graphite ink,
+   one red pencil for the action, dark pine for the quiet controls. */
+:root {
+  --background: #e4e1d9;
+  --surface: #faf8f2;
+  --surface-alt: #eceae2;
+  --text: #26312c;
+  --text-muted: #4c5852;
+  --line: #c8c4b6;
+  --accent: #c9342a;
+  --accent-deep: #a7291f;
+  --accent-ink: var(--on-accent);
+  --on-accent: #fff8f2;
+  --accent-soft: #f6ddd7;
+  --accent-line: #d95c4f;
+  --secondary: #35514a;
+  --secondary-deep: #243a34;
+  --good-line: #2e6b45;
+  --bad-line: #a7291f;
+  --focus: #35514a;
+  --radius: 14px;
+  --radius-control: 10px;
+  --font-display: "Familjen Grotesk", system-ui, sans-serif;
+  --font-text: "Instrument Sans", system-ui, sans-serif;
+}
+
+body {
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-text);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-display);
+}
+
+/* ---- Pencil test bench ------------------------------------------------- */
+
+.pp-bench {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(14px, 2.4vw, 22px);
+  display: grid;
+  gap: 16px;
+}
+
+.pp-importrow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.pp-field-inline {
+  display: grid;
+  gap: 6px;
+  align-content: start;
+}
+
+.pp-lab {
+  font-weight: 700;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.pp-select {
+  appearance: none;
+  min-height: 44px;
+  padding: 10px 36px 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background-color: var(--surface);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%2326312c' stroke-width='2'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  font: inherit;
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pp-select:hover {
+  background-color: var(--surface-alt);
+  border-color: var(--text-muted);
+}
+
+.pp-select:active {
+  background-color: var(--line);
+}
+
+.pp-import {
+  flex: 1 1 260px;
+  display: grid;
+  gap: 8px;
+  padding: 14px 16px;
+  border: 1.5px dashed var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pp-import:hover {
+  background: var(--surface-alt);
+  border-color: var(--accent);
+}
+
+.pp-import.over {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+  border-style: solid;
+}
+
+.pp-import-main {
+  display: grid;
+  gap: 2px;
+}
+
+.pp-import-hint,
+.pp-field-hint {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.pp-choose {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 18px;
+  width: fit-content;
+  background: var(--secondary);
+  color: var(--on-accent);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+}
+
+.pp-import input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.pp-import:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pp-notice {
+  margin: 0;
+  padding: 10px 14px;
+  border-radius: var(--radius-control);
+  font-size: 0.9375rem;
+  line-height: 1.45;
+}
+
+.pp-notice.err {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+}
+
+.pp-notice.info {
+  background: var(--surface-alt);
+  color: var(--text);
+}
+
+.pp-output {
+  display: grid;
+  gap: 20px;
+}
+
+.pp-strip {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  padding: 2px 2px 6px;
+}
+
+.pp-frame {
+  flex: none;
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  width: 104px;
+  padding: 4px 4px 3px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  cursor: grab;
+  transition: border-color 0.15s ease;
+}
+
+.pp-frame:hover {
+  border-color: var(--text-muted);
+}
+
+.pp-frame:active {
+  cursor: grabbing;
+}
+
+.pp-frame.sel {
+  border-color: var(--accent);
+  border-width: 2px;
+  padding: 3px 3px 2px;
+}
+
+.pp-frame.live {
+  outline: 2px solid var(--secondary);
+  outline-offset: 1px;
+}
+
+.pp-frame-n {
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-frame-ms {
+  font-size: 13px;
+  line-height: 1.4;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.pp-strip-label {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.pp-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 248px;
+  gap: 16px;
+  align-items: start;
+}
+
+.pp-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  touch-action: none;
+  cursor: crosshair;
+}
+
+.pp-editcol {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+
+.pp-numberfield {
+  display: grid;
+  gap: 6px;
+}
+
+.pp-stepper {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  gap: 6px;
+}
+
+.pp-step {
+  min-height: 44px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 1.25rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pp-step:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-muted);
+}
+
+.pp-step:active {
+  background: var(--line);
+}
+
+.pp-number {
+  min-height: 44px;
+  min-width: 0;
+  text-align: center;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: #fffdf8;
+  font: inherit;
+  font-variant-numeric: tabular-nums;
+  color: var(--text);
+  appearance: textfield;
+  transition: border-color 0.15s ease;
+}
+
+.pp-number::-webkit-outer-spin-button,
+.pp-number::-webkit-inner-spin-button {
+  appearance: none;
+  margin: 0;
+}
+
+.pp-number:hover {
+  border-color: var(--text-muted);
+}
+
+.pp-out {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.pp-actionband {
+  display: grid;
+  gap: 10px;
+}
+
+.pp-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.pp-play {
+  min-height: 48px;
+  padding: 12px 20px;
+  background: var(--secondary);
+  color: var(--on-accent);
+  border-radius: var(--radius-control);
+  font-weight: 700;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.pp-play:hover {
+  background: var(--secondary-deep);
+}
+
+.pp-play:active {
+  background: #1a2c27;
+}
+
+.pp-play[aria-pressed="false"] {
+  background: var(--secondary-deep);
+}
+
+.pp-play:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pp-download {
+  min-height: 48px;
+  flex: 1 1 220px;
+  max-width: 340px;
+  padding: 12px 22px;
+  border-radius: var(--radius-control);
+  font-size: 1.0625rem;
+  font-weight: 700;
+}
+
+.pp-download[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.pp-download[aria-busy="true"] {
+  cursor: progress;
+}
+
+.pp-quiet {
+  background: none;
+  border: 0;
+  padding: 10px 4px;
+  color: var(--secondary);
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+
+.pp-quiet:hover {
+  color: var(--secondary-deep);
+}
+
+.pp-quiet:disabled {
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: not-allowed;
+}
+
+.pp-progressline {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 0.9375rem;
+}
+
+.pp-progressline progress {
+  width: 220px;
+  height: 10px;
+  accent-color: var(--accent);
+}
+
+.pp-note,
+.pp-download-hint {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+/* ---- Contact form ------------------------------------------------------ */
+
+.pp-form {
+  display: grid;
+  gap: 16px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: clamp(16px, 2.4vw, 24px);
+}
+
+.pp-form textarea,
+.pp-form input {
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
+  background: #fffdf8;
+  font: inherit;
+  color: var(--text);
+  transition: border-color 0.15s ease;
+}
+
+.pp-form textarea {
+  resize: vertical;
+}
+
+.pp-form textarea:hover,
+.pp-form input:hover {
+  border-color: var(--text-muted);
+}
+
+.pp-form textarea:focus-visible,
+.pp-form input:focus-visible,
+.pp-select:focus-visible,
+.pp-number:focus-visible,
+.pp-step:focus-visible,
+.pp-play:focus-visible,
+.pp-download:focus-visible,
+.pp-quiet:focus-visible,
+.pp-choose:focus-within {
+  outline: 2px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.pp-send {
+  min-height: 48px;
+  width: fit-content;
+  min-width: 180px;
+  padding: 12px 22px;
+  border-radius: var(--radius-control);
+  font-size: 1.0625rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.pp-send:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.pp-status {
+  margin: 0;
+  min-height: 1.2em;
+  font-size: 0.9375rem;
+  line-height: 1.5;
+}
+
+.pp-status[data-tone="bad"] {
+  background: var(--accent-soft);
+  color: var(--accent-deep);
+  font-weight: 600;
+  padding: 10px 12px;
+  border-radius: var(--radius-control);
+}
+
+.pp-status[data-tone="ok"] {
+  color: var(--good-line);
+  font-weight: 600;
+}
+
+/* ---- Legal and document pages ------------------------------------------ */
+
+.pp-doc {
+  max-width: 760px;
+}
+
+.pp-doc-lead {
+  font-size: 1.0625rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+}
+
+.pp-doc-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+/* ---- Footer ------------------------------------------------------------ */
+
+.pp-footgrid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.pp-footgroup h3 {
+  margin: 0 0 10px;
+  font-size: 0.9375rem;
+}
+
+.pp-footgroup ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 8px;
+}
+
+.pp-footnote {
+  margin: 24px 0 0;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.55;
+  max-width: 72ch;
+}
+
+/* ---- The onion-skin figure --------------------------------------------- */
+
+.pp-figure {
+  margin: 18px 0 0;
+}
+
+.pp-figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pp-figure figcaption {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+@media (max-width: 720px) {
+  .pp-stage {
+    grid-template-columns: 1fr;
+  }
+
+  .pp-download {
+    flex-basis: 100%;
+    max-width: none;
+  }
+
+  .pp-footgrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pp-frame,
+  .pp-import,
+  .pp-select,
+  .pp-step,
+  .pp-number,
+  .pp-play,
+  .pp-form textarea,
+  .pp-form input {
+    transition: none;
+  }
 }

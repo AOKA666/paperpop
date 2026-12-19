@@ -12,13 +12,69 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
 /** Every string the site's code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  // Chrome
+  skipLink: "Skip to the tool",
+  menuLabel: "Menu",
+  contactLink: "Contact Paperpop",
+  faqTitle: "Questions about the pencil test",
+
+  // Pencil test bench
+  benchLabel: "Pencil test bench",
+  importLabel: "Import drawings",
+  importHint: "PNG or JPEG, up to 48 frames. Your drawings never leave this browser tab.",
+  chooseFiles: "Choose files",
+  exampleLabel: "Try an example",
+  exampleNone: "None",
+  exampleBounce: "Bouncing ball (6 frames)",
+  exampleBlink: "Blink (4 frames)",
+  framesLabel: "Frames",
+  frameThumb: "Frame {n}, hold {ms} ms",
+  contactNote: "Frame 4 is the contact frame — hold it longer so the bounce reads heavy.",
+  stageLabel: "Loop preview",
+  touchUpLabel: "Touch-up tool",
+  touchUpHint: "Pen adds graphite, eraser rubs back to paper, fill floods a region with paper.",
+  pen: "Pen",
+  eraser: "Eraser",
+  fill: "Fill",
+  brushLabel: "Brush size",
+  pxValue: "{v} px",
+  holdLabel: "Hold on selected frame",
+  msValue: "{v} ms",
+  pause: "Pause",
+  play: "Play",
+  pauseAria: "Pause the loop",
+  playAria: "Play the loop",
+  download: "Download GIF",
+  downloadHint: "Load the example or import drawings first.",
+  encodingFrame: "Encoding frame {i} of {n}…",
+  addBlank: "Add blank frame",
+  clearFrame: "Clear frame",
+  framesSummary: "{n} frames, {s} s loop. No watermark on the file. Gradients and photos may lose colour in GIF.",
+  imported: "{n} drawings imported — drag the frames to reorder them.",
+  replacedExample: "Your drawings replace the example frames.",
+  errorTooMany: "The bench holds 48 frames at most — that selection has {n}. Choose 48 or fewer files.",
+  errorNoImages: "No PNG or JPEG drawings in that selection — choose image files.",
+  errorDecodeSome: "{n} files did not open and were left out: {names}. Choose them again or pick others.",
+  errorDecodeOne: "{name} did not open — choose it again or pick another file.",
+
+  // The timing example's figure (drawn in code from the real example frames)
+  figureOnionAlt: "Four ghosted frames of the bouncing-ball example, drawn one over another, ending on the long-held contact pose.",
+  figureOnionCaption: "Neighbouring frames of the bouncing-ball example ghosted over each other — the check for a missing drawing before the loop is exported.",
+
+  // Contact form
+  contactMessageLabel: "Your message",
+  contactMessageHint: "What happened, what you expected, and how many frames and holds you set.",
+  contactEmailLabel: "Your email",
+  contactEmailHint: "For the reply. Nothing else is stored with the message.",
+  contactSend: "Send a message",
+  contactSending: "Sending…",
+  contactStored: "Thanks — your message is stored. A reply goes to this email within a few days.",
+  contactErrEmail: "That email address doesn't look right — check it and send again.",
+  contactErrRate: "Several messages arrived from here just now — try again in an hour.",
+  contactErrTry: "The message didn't send — check your connection and try again.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
@@ -28,8 +84,7 @@ export type UiStrings = Record<UiStringKey, string>;
  * for that market, not translated word for word: its examples, units and
  * genres are the ones its visitors know. A key left out shows the primary
  * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
+const translations: Record<string, Partial<UiStrings>> = {};
 
 /** The strings of one language, the primary text filling any key it lacks. */
 export function uiStringsFor(language: string): UiStrings {

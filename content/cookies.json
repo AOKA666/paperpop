@@ -1,37 +1,25 @@
 {
-  "title": "Paperpop Cookie Notice",
-  "description": "The only cookies Paperpop sets, why, and how clearing them in your browser withdraws consent.",
-  "h1": "Paperpop Cookie Notice",
-  "heroText": "This cookie notice explains cookie use on Paperpop. The site sets no advertising or tracking cookies, so there is little to manage here.",
-  "ctas": [
-    {
-      "label": "Back to the tool",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "title": "Cookie Policy — Paperpop",
+  "description": "Cookie Policy for Paperpop: data practices, commitments, and how to reach the operator.",
+  "h1": "Cookie Policy",
+  "heroText": "This page states the cookie policy for Paperpop. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "cookie-categories",
-      "title": "Cookies this site sets",
-      "body": "Paperpop sets only what the page needs to work, such as remembering anonymous usage counts for this visit. No advertising cookies, no cross-site tracking and no consent banner is needed, because nothing non-essential is set.",
-      "items": [
-        {
-          "title": "Third parties",
-          "body": "No third-party advertising or analytics scripts run on the site, so no third party receives cookies from your visit."
-        }
-      ]
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "This site uses no non-essential cookies, so no consent banner is required. If analytics or advertising cookies are ever introduced, this policy will be updated first and consent collected as described. To learn which pages help visitors, the live site counts page views and clicks in aggregate. These counts use no cookies, no visitor or session identifier and no storage on your device; individual counts are not linked to each other or to you, and browsers that send Do Not Track or Global Privacy Control are not counted."
     },
     {
-      "id": "withdrawal",
-      "title": "Withdrawing consent",
-      "body": "Because no non-essential cookies are set, there is nothing to opt out of on the page. If you want to withdraw what little is stored, clear this site's cookies in your browser settings; the tool keeps working afterwards.",
-      "items": [
-        {
-          "title": "More detail",
-          "body": "What else the site does and does not record is described in [the privacy policy](/privacy/), and privacy questions go through [the contact form](/contact/)."
-        }
-      ]
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
-  ]
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "dateModified": "2026-12-19"
+  }
 }
