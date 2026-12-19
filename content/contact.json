@@ -1,0 +1,39 @@
+{
+  "title": "Contact Paperpop",
+  "description": "Write to Paperpop about a GIF that looks wrong, a missing format, or a privacy request, and see what to include so it can be fixed.",
+  "h1": "Contact Paperpop",
+  "heroText": "This site is run by its owner, and the message form below is the way to reach them. Most messages get a reply within a few days.",
+  "ctas": [
+    {
+      "label": "Send a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Each kind of message below tells you what to include, so a fix can start without a round of questions.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say the number of frames, the hold values you set, and what you expected to see. Screenshots of the strip help."
+        },
+        {
+          "title": "A missing format or feature",
+          "body": "Describe the file you tried to make and what blocked it: the frame count, the image format, or the device."
+        },
+        {
+          "title": "Privacy or deletion",
+          "body": "Say what you are asking about. Drawings are processed on your device and nothing is stored on a server, so there is nothing to delete here; [the privacy policy](/privacy/) explains."
+        }
+      ]
+    },
+    {
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Paperpop cannot recover drawings or files you have lost, teach animation or drawing, or answer questions about Creature Art Teacher's PaperPop studio, which is a different product."
+    }
+  ]
+}

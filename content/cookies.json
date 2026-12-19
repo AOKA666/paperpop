@@ -1,0 +1,37 @@
+{
+  "title": "Paperpop Cookie Notice",
+  "description": "The only cookies Paperpop sets, why, and how clearing them in your browser withdraws consent.",
+  "h1": "Paperpop Cookie Notice",
+  "heroText": "This cookie notice explains cookie use on Paperpop. The site sets no advertising or tracking cookies, so there is little to manage here.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cookie-categories",
+      "title": "Cookies this site sets",
+      "body": "Paperpop sets only what the page needs to work, such as remembering anonymous usage counts for this visit. No advertising cookies, no cross-site tracking and no consent banner is needed, because nothing non-essential is set.",
+      "items": [
+        {
+          "title": "Third parties",
+          "body": "No third-party advertising or analytics scripts run on the site, so no third party receives cookies from your visit."
+        }
+      ]
+    },
+    {
+      "id": "withdrawal",
+      "title": "Withdrawing consent",
+      "body": "Because no non-essential cookies are set, there is nothing to opt out of on the page. If you want to withdraw what little is stored, clear this site's cookies in your browser settings; the tool keeps working afterwards.",
+      "items": [
+        {
+          "title": "More detail",
+          "body": "What else the site does and does not record is described in [the privacy policy](/privacy/), and privacy questions go through [the contact form](/contact/)."
+        }
+      ]
+    }
+  ]
+}

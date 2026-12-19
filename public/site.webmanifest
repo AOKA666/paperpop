@@ -1,0 +1,16 @@
+{
+  "name": "Paperpop",
+  "short_name": "Paperpop",
+  "description": "Arrange PNG and JPEG drawings, adjust each hold and preview your pencil test. Download a looping GIF without an added watermark.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e4e1d9",
+  "theme_color": "#e4e1d9",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

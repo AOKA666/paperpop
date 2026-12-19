@@ -1,0 +1,53 @@
+{
+  "title": "Paperpop Terms of Use",
+  "description": "The rules for using Paperpop: your drawings stay yours, what you may not do with the site, and the limits of the service.",
+  "h1": "Paperpop Terms of Use",
+  "heroText": "These terms govern use of Paperpop, the independent browser-based pencil test maker. By using the tool you agree to them.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-drawings",
+      "title": "Your drawings are yours",
+      "body": "You keep every right in the drawings you import and in the GIF you download. Paperpop claims no license over your work and adds no watermark to it. Only import drawings you have the right to use, including classroom work you made yourself.",
+      "items": [
+        {
+          "title": "You are responsible for what you submit",
+          "body": "Importing drawings you do not own the rights to is your responsibility, not the site's."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "What you may not do",
+      "body": "Do not use Paperpop to make GIFs from material you have no right to animate, do not attempt to break, overload or automate the site, and do not present the site as affiliated with any animation studio or brand it names.",
+      "items": [
+        {
+          "title": "Consequences",
+          "body": "The owner may limit or block access from a visitor or network that breaks these rules, without notice, and may update these terms; continued use after an update means you accept the new version."
+        }
+      ]
+    },
+    {
+      "id": "service-limits",
+      "title": "No warranty and limited liability",
+      "body": "Paperpop is provided as it is, with no promise that every result suits your assignment or plays identically in every player. To the fullest extent the law allows, the owner is not liable for lost drawings, lost work time or damages arising from use of the site.",
+      "items": [
+        {
+          "title": "Independent site",
+          "body": "Paperpop is an independent site run by its owner and is not affiliated with, endorsed by or connected to Creature Art Teacher, whose PaperPop animation studio is a separate product."
+        }
+      ]
+    },
+    {
+      "id": "contact-and-privacy",
+      "title": "Related pages",
+      "body": "How your drawings are handled is described in [the privacy policy](/privacy/), and cookie use is described in [the cookie notice](/cookies/). Questions about these terms go through [the contact form](/contact/)."
+    }
+  ]
+}

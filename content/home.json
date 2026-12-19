@@ -1,0 +1,128 @@
+{
+  "title": "Paperpop | Pencil Test Maker for Drawings",
+  "description": "Arrange PNG and JPEG drawings, adjust each hold and preview your pencil test. Download a looping GIF without an added watermark.",
+  "h1": "Paperpop — Pencil Test Maker",
+  "heroText": "Paperpop is a pencil test maker for hand-drawn animation: order your drawings, set how long each frame holds, and download a looping GIF of the result. Everything runs in your browser, so your drawings never leave your device, and the GIF you download carries no watermark from this site.",
+  "ctas": [
+    {
+      "label": "Make my pencil test",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "frame-order",
+      "title": "Frame order first",
+      "body": "A pencil test is only as good as its frame order, so ordering comes first. Add between 2 and 48 PNG or JPEG drawings and drag them into the sequence you drew them.",
+      "items": [
+        {
+          "title": "Any source",
+          "body": "Photograph paper drawings with your phone or import files from your computer; each frame is numbered in the order you add it."
+        },
+        {
+          "title": "Fix a pose",
+          "body": "Rework a drawing in the strip with the pen, fill and eraser, so a missing line does not send you back to your sketchbook."
+        },
+        {
+          "title": "Replace, not skip",
+          "body": "A file that will not open is flagged by number so you can swap or drop it; no frame disappears silently."
+        }
+      ]
+    },
+    {
+      "id": "timing-example",
+      "title": "Timing you can feel",
+      "body": "Holds decide whether an action reads heavy or light. Every frame starts at 100 milliseconds, and each hold can be set anywhere from 20 to 2000 milliseconds in steps of 10.",
+      "steps": [
+        {
+          "title": "Load a bouncing ball",
+          "body": "The classic first exercise: a ball drops, squashes on impact and rebounds. Six drawings are enough to feel the timing."
+        },
+        {
+          "title": "Lengthen the contact frame",
+          "body": "If the bounce lands too lightly, change the frame that touches the ground from 100 to 300 milliseconds and replay the loop."
+        },
+        {
+          "title": "Compare",
+          "body": "Watch the long-hold loop, then shorten the hold and watch again. The pause you chose is exactly what a teacher sees in the exported GIF."
+        }
+      ]
+    },
+    {
+      "id": "export-limits",
+      "title": "The GIF you take away",
+      "body": "The download is a looping GIF that preserves your frame order and every hold time you set, and no watermark is added.",
+      "items": [
+        {
+          "title": "Up to 256 colors",
+          "body": "GIF is a 256-color format, so smooth gradients or photos can shift color slightly; line drawings with flat tones convert cleanly."
+        },
+        {
+          "title": "Very short holds",
+          "body": "Some players round very short delays, so a 20-millisecond hold may display slightly longer in some apps than in the preview here."
+        },
+        {
+          "title": "Size and blanks",
+          "body": "The canvas matches your first drawing, longest edge capped at 1280 pixels; blank frames are kept, never merged."
+        },
+        {
+          "title": "Encoding",
+          "body": "Frames are encoded in your browser with [gifenc](https://github.com/mattdesl/gifenc), an open-source GIF encoder."
+        }
+      ]
+    },
+    {
+      "id": "independent",
+      "title": "An independent tool",
+      "body": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher, whose PaperPop animation studio is described on [its official page](https://creatureartteacher.com/paperpop/). If a result looks wrong or a format is missing, write through [the contact form](/contact/).",
+      "items": [
+        {
+          "title": "For the classroom",
+          "body": "The finished GIF is yours to submit or share, with no mark from this site on it."
+        }
+      ]
+    },
+    {
+      "id": "try-it",
+      "title": "Ready to shoot your test?",
+      "body": "Order your frames, set your holds, and see the loop play."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need an account?",
+      "answer": "No account or installation is needed. Open the page and start; nothing is required beyond a browser."
+    },
+    {
+      "question": "Does it work on a phone?",
+      "answer": "Yes. Photograph drawings with the phone camera, reorder them, and download the GIF. Large batches encode more slowly on older phones."
+    },
+    {
+      "question": "Can I edit my exported GIF later and keep the timing?",
+      "answer": "The GIF stores each frame's delay, so players show your timing. Many editors flatten delays when they re-export, so treat the downloaded GIF as the finished file."
+    },
+    {
+      "question": "How do I report a result that looks wrong?",
+      "answer": "Write through the contact form. Include the number of frames, the hold values you set, and what you expected to see."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#software",
+        "name": "Paperpop",
+        "applicationCategory": "DesignApplication",
+        "operatingSystem": "Any (browser)",
+        "description": "A pencil test maker for hand-drawn animation: order drawings, set holds, preview and download a looping GIF.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      }
+    ]
+  }
+}

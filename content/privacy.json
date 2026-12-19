@@ -1,0 +1,48 @@
+{
+  "title": "Paperpop Privacy Policy",
+  "description": "How Paperpop handles your drawings on your own device, what anonymous usage counts measure, and how to reach the owner.",
+  "h1": "Paperpop Privacy Policy",
+  "heroText": "This is the privacy policy for Paperpop, a browser-based pencil test maker. The short version: your drawings are processed on your own device and are not uploaded to a server.",
+  "ctas": [
+    {
+      "label": "Back to the tool",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "drawings",
+      "title": "Your drawings",
+      "body": "Drawings and edits you bring to the pencil test maker are read and encoded by the browser on your own device. No drawing, file name or exported GIF is uploaded, stored on a server, or written into the downloaded file beyond the frames you chose.",
+      "items": [
+        {
+          "title": "What the tool reads",
+          "body": "The image files you pick, your frame order and the hold times you set. These stay in the page's memory and clear when you close the tab."
+        }
+      ]
+    },
+    {
+      "id": "usage-counts",
+      "title": "Anonymous usage counts",
+      "body": "Paperpop counts visits and completed exports in aggregate to see whether the tool is being used, with no names, no drawing content and no advertising identifiers attached.",
+      "items": [
+        {
+          "title": "What is not collected",
+          "body": "No account is required, so there is no email, name or sign-in record to collect, and no advertising or tracking cookies are set."
+        }
+      ]
+    },
+    {
+      "id": "cookies-and-rights",
+      "title": "Cookies and your rights",
+      "body": "The cookies this site sets are described in [the cookie notice](/cookies/). Because nothing identifying is stored, there is generally no personal record to request, correct or delete; if you believe otherwise, write through [the contact form](/contact/) and the owner will answer.",
+      "items": [
+        {
+          "title": "Questions",
+          "body": "Privacy questions go through the message form on [the contact page](/contact/). Say what you are asking about and the owner will reply within a few days."
+        }
+      ]
+    }
+  ]
+}

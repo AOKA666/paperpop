@@ -1,0 +1,753 @@
+{
+  "title": "Paperpop | Pencil Test Maker for Drawings",
+  "description": "Arrange PNG and JPEG drawings, adjust each hold and preview your pencil test. Download a looping GIF without an added watermark.",
+  "brandName": "Paperpop",
+  "domain": "paperpop.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Paperpop | Pencil Test Maker for Drawings",
+    "description": "Arrange PNG and JPEG drawings, adjust each hold and preview your pencil test. Download a looping GIF without an added watermark.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Pencil test",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "b88317c5575ddcfe1020c68193abf3229b157451d5071bce15ce0aa35f52ed56",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:2233096d5db0ab45c315b1d7aa633ef26896af2860705520013dc4310b6126dd",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Paperpop Privacy Policy",
+    "description": "How Paperpop handles your drawings on your own device, what anonymous usage counts measure, and how to reach the owner.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy policy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:91b05f7317db6ad162be027b90e403889518d709c4ea01b34b7fbb293b42e3de",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Paperpop Terms of Use",
+    "description": "The rules for using Paperpop: your drawings stay yours, what you may not do with the site, and the limits of the service.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms of use",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0f24ac7752fb866a25933fd832cd8dcb9a589730f873265cf5ab336a6ecd2a33",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Paperpop",
+    "description": "Write to Paperpop about a GIF that looks wrong, a missing format, or a privacy request, and see what to include so it can be fixed.",
+    "index": false,
+    "canonical": "/contact/",
+    "navLabel": "Contact Paperpop",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "42aaa64626b3e72721d5465584cae7c39437e720bcd6982a8d7c56801668fac0",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:229f4a293ba0a4c3d535ef1f6b383da5fb1a3849a1479c2e540caa4a477ebbb8",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Paperpop Cookie Notice",
+    "description": "The only cookies Paperpop sets, why, and how clearing them in your browser withdraws consent.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Paperpop Cookie Notice",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:89fd5cce42df11ce674797fa5a5d9aafc4724551b79a23ae6846a01eeff66c7a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-19"
+  }
+],
+  "nav": [
+  {
+    "label": "Pencil test",
+    "href": "/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e4e1d9",
+  "surface": "#faf8f2",
+  "text": "#26312c",
+  "accent": "#c9342a",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A single bench: one headline line and one working card take",
+  "navigationModel": "One header row: mark and wordmark left, two links grouped cl",
+  "heroComposition": "One compact headline line reading as the tool's title sits d",
+  "radiusFamily": "Bench card 14px, controls and fields 10px, the current-frame",
+  "buttonGeometry": "Primary 52px tall (48px on phones), solid vermilion with nea",
+  "surfaceTreatment": "Surfaces are fills one tone step from the ground: a near-whi",
+  "backgroundTexture": "None: the ground's weight comes from the flat grey paper its",
+  "dataDisplay": "Readouts follow the exposure sheet: frame numbers as tabs on",
+  "iconLanguage": "Almost none: a hand-drawn-weight 2px pencil line for pen/era",
+  "sectionSequence": [
+    "headline",
+    "bench-card-the-tool-loop",
+    "frame-order",
+    "timing-example-with-the-frame-stack-figure",
+    "export-limits",
+    "independent",
+    "try-it-action-back-at-the-tool",
+    "footer"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "the current-frame tab slides along the strip while the loop",
+    "the hold value ticks up or down beside its slider as it chan",
+    "progress on encoding is a width-transition bar with the fram"
+  ],
+  "typeScale": 1.33,
+  "headingWeight": 700,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1120,
+  "colors": {
+    "background": "#e4e1d9",
+    "surface": "#faf8f2",
+    "text": "#26312c",
+    "accent": "#c9342a",
+    "secondary": "#35514a",
+    "gradient": {
+      "angle": 180,
+      "from": "#e1ccc4",
+      "to": "#dcada5"
+    },
+    "font": "'Instrument Sans', system-ui, sans-serif",
+    "headingFont": "'Familjen Grotesk', system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "One Familjen Grotesk headline line on the grey paper ground,",
+    "tool": "One near-white bench card (#faf8f2, 14px corners, flat, no r",
+    "prose": "Reading text at body size on a 68ch measure, section heading",
+    "error": "Inside the bench card, directly under the control that faile",
+    "actions": "One underlined text action using the tool's own verb ('Shoot",
+    "media": "The single figure sits on the content edge at its column's w",
+    "primary": "Primary button (the Download GIF action): solid vermilion #c",
+    "secondary": "Secondary button (Play/Pause toggle): 48px tall, transparent",
+    "upload": "Upload/drop area: full bench-card width, 200px tall (160px o",
+    "input": "Text input and number field: 52px tall, near-white #faf8f2 f",
+    "select": "Select dropdown: same size and edge as the text input, appea",
+    "slider": "Sliders: full row width on phones; 4px #c8c4b6 track with a"
+  },
+  "aestheticDirection": "red-pencil test bench",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.15,
+      "section": 1.25
+    },
+    "displayFloorBoost": 1,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.9,
+      "distance": 1,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your timing, frame by frame.",
+    "lede": "Order your drawings, set each hold, and download a looping pencil-test GIF — everything on your own device."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "hero",
+                "variant": "one compact headline line reading as the tool's title, left-",
+                "source": "try-it",
+                "emphasis": "lead"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 12,
+            "children": [
+              {
+                "type": "tool",
+                "variant": "one near-white bench card holding the whole loop: example/im",
+                "source": "try-it",
+                "capability": "pencil-test",
+                "motion": "the current frame's number tab slides along the strip while"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "frame-order"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "steps",
+                "source": "timing-example"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "prose",
+                "source": "export-limits"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 5,
+            "children": [
+              {
+                "type": "media",
+                "variant": "the abstract frame-stack figure set to the column's width wi",
+                "source": "timing-example",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 8,
+            "children": [
+              {
+                "type": "prose",
+                "source": "independent"
+              }
+            ]
+          },
+          {
+            "type": "group",
+            "span": 4,
+            "children": [
+              {
+                "type": "faq",
+                "source": "independent",
+                "emphasis": "quiet"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 6,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "cannot-help",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "hero",
+                  "variant": "one compact headline line reading as the tool's title, left-",
+                  "source": "try-it",
+                  "emphasis": "lead"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 12,
+              "children": [
+                {
+                  "type": "tool",
+                  "variant": "one near-white bench card holding the whole loop: example/im",
+                  "source": "try-it",
+                  "capability": "pencil-test",
+                  "motion": "the current frame's number tab slides along the strip while"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "frame-order"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "steps",
+                  "source": "timing-example"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "export-limits"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 5,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "the abstract frame-stack figure set to the column's width wi",
+                  "source": "timing-example",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 8,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "independent"
+                }
+              ]
+            },
+            {
+              "type": "group",
+              "span": 4,
+              "children": [
+                {
+                  "type": "faq",
+                  "source": "independent",
+                  "emphasis": "quiet"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [
+  {
+    "id": "contact-message",
+    "title": "Send a message",
+    "summary": "Delivers the visitor's message from the contact form to the owner.",
+    "operation": "text-transform",
+    "params": {
+      "pipeline": [
+        "trim",
+        "collapse-whitespace"
+      ],
+      "sourceInput": "message"
+    },
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The message and reply address go only to the owner; nothing is stored on the site.",
+    "inputs": [
+      {
+        "id": "message",
+        "kind": "text",
+        "label": "Your message",
+        "required": true
+      }
+    ],
+    "outputs": [
+      {
+        "kind": "text",
+        "label": "Status line"
+      }
+    ],
+    "states": {
+      "idle": "empty fields with the send button quiet",
+      "working": "sending…",
+      "success": "status line confirms the message was sent",
+      "error": "status line names what is missing next to the field",
+      "empty": "no message yet"
+    },
+    "validation": [
+      {
+        "id": "message-required",
+        "rule": "message must not be empty",
+        "message": "Write your message first."
+      },
+      {
+        "id": "email-required",
+        "rule": "email must be a valid address",
+        "message": "Add an email address so the owner can reply."
+      }
+    ],
+    "limits": {
+      "maxInputBytes": 20000,
+      "notes": "one message per submission"
+    },
+    "telemetry": [
+      "contact-submit"
+    ]
+  }
+],
+  "toolSpecs": [
+  {
+    "id": "pencil-test",
+    "title": "Pencil test bench",
+    "jtbd": "Order 2–48 PNG/JPEG drawings, edit poses with pen, fill and eraser, set 20–2000 ms holds in 10 ms steps, preview the loop and download a local looping GIF preserving frame order and timing without adding a watermark.",
+    "inputs": [
+      {
+        "id": "source",
+        "kind": "file",
+        "label": "Import drawings",
+        "required": true
+      },
+      {
+        "id": "example",
+        "kind": "select",
+        "label": "Try an example",
+        "options": [
+          {
+            "value": "none",
+            "label": "none"
+          },
+          {
+            "value": "bounce",
+            "label": "Bouncing ball (6 frames)"
+          },
+          {
+            "value": "blink",
+            "label": "Blink (4 frames)"
+          }
+        ]
+      },
+      {
+        "id": "pptool",
+        "kind": "select",
+        "label": "Touch-up tool",
+        "options": [
+          {
+            "value": "pen",
+            "label": "Pen"
+          },
+          {
+            "value": "eraser",
+            "label": "Eraser"
+          },
+          {
+            "value": "fill",
+            "label": "Fill"
+          }
+        ]
+      },
+      {
+        "id": "ppsize",
+        "kind": "number",
+        "label": "Brush size"
+      },
+      {
+        "id": "hold-ms",
+        "kind": "number",
+        "label": "Hold on selected frame"
+      }
+    ],
+    "output": {
+      "label": "Looping GIF",
+      "description": "The loop plays in the bench canvas with frame count and total duration read out; the download button hands over a local GIF with the chosen frame order and holds and no added watermark."
+    },
+    "acceptance": [
+      {
+        "id": "example-loop",
+        "given": {
+          "example": "bounce",
+          "hold-ms": "100"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "6"
+          },
+          {
+            "kind": "contains",
+            "value": "0.60 s"
+          }
+        ],
+        "expectedState": "success"
+      },
+      {
+        "id": "hold-change",
+        "given": {
+          "example": "bounce",
+          "hold-ms": "300"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "300 ms"
+          }
+        ],
+        "expectedState": "success"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "No upload, no model, no cloud call; the GIF is encoded locally with the bundled gifenc library (ev_078)."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Order 2–48 PNG/JPEG drawings, edit poses with pen, fill and eraser, set 20–2000 ms holds in 10 ms steps, preview the loop and download a local looping GIF preserving frame order and timing without adding a watermark."],"requiresAuth":false,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": null,
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "e9ef3ce8d2a744cbd9c35ab1028a2bf64683300ecc19d3401f4a2bacfd6e47be",
+  "assetPlan": [],
+  "recipeCss": ":root{--background:#e4e1d9;--surface:#faf8f2;--surface-alt:#ecebe2;--text:#26312c;--text-soft:#4d5a52;--accent:#c9342a;--on-accent:#fff8f2;--secondary:#35514a;--on-secondary:#f2f1e8;--line:#c8c4b6;--radius:14px;--radius-ctl:10px;--font-head:'Familjen Grotesk',system-ui,sans-serif;--font-body:'Instrument Sans',system-ui,sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body)}h1,h2,h3{font-family:var(--font-head);font-weight:700;letter-spacing:-0.015em;color:var(--text)}.ss-primary{background:var(--accent);color:var(--on-accent)}a{color:var(--accent)}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "contact-message",
+    "pencil-test"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Familjen+Grotesk:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Tool",
+    "links": [
+      {
+        "label": "Pencil test",
+        "href": "/"
+      }
+    ]
+  },
+  {
+    "title": "Help",
+    "links": [
+      {
+        "label": "Contact Paperpop",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Trust",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of use",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie notice",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher or its PaperPop studio. Your drawings are processed on your own device and are never uploaded."
+}
