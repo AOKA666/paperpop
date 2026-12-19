@@ -10,7 +10,7 @@
       "path": "/",
       "contentKey": "home",
       "title": "Paperpop | Pencil Test Maker for Drawings",
-      "description": "Arrange PNG and JPEG drawings, adjust each hold and preview your pencil test. Download a looping GIF without an added watermark.",
+      "description": "Arrange PNG, JPEG or WebP drawings, set each hold, and download a looping GIF of your pencil test. No watermark added.",
       "index": true,
       "canonical": "/",
       "navLabel": "Pencil test",
@@ -762,5 +762,9 @@
       ]
     }
   ],
-  "footerNote": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher or its PaperPop studio. Your drawings are processed on your own device and are never uploaded."
+  "footerNote": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher or its PaperPop studio. Your drawings are processed on your own device and are never uploaded.",
+  "attribution": false,
+  "analyticsTags": {
+    "ga4": "G-HCGQDVSVPR"
+  }
 }
