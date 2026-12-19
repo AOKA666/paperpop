@@ -733,7 +733,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   <button
                     type="button"
                     className="pp-step"
-                    aria-label={`${t.brushLabel} −`}
+                    aria-label={t.brushSmaller}
                     onClick={() => setBrushSize(String(Math.max(BRUSH_MIN, brush - 1)))}
                   >
                     −
@@ -753,7 +753,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   <button
                     type="button"
                     className="pp-step"
-                    aria-label={`${t.brushLabel} +`}
+                    aria-label={t.brushBigger}
                     onClick={() => setBrushSize(String(Math.min(BRUSH_MAX, brush + 1)))}
                   >
                     +
@@ -771,7 +771,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   <button
                     type="button"
                     className="pp-step"
-                    aria-label={`${t.holdLabel} −`}
+                    aria-label={t.holdShorter}
                     onClick={() => setHold(String(Math.max(HOLD_MIN, (selectedFrame?.hold ?? 100) - 10)))}
                   >
                     −
@@ -791,7 +791,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   <button
                     type="button"
                     className="pp-step"
-                    aria-label={`${t.holdLabel} +`}
+                    aria-label={t.holdLonger}
                     onClick={() => setHold(String(Math.min(HOLD_MAX, (selectedFrame?.hold ?? 100) + 10)))}
                   >
                     +

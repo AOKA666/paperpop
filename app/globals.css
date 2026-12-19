@@ -37,6 +37,7 @@
   --accent-line: #d95c4f;
   --secondary: #35514a;
   --secondary-deep: #243a34;
+  --secondary-soft: #e3e8e6;
   --good-line: #2e6b45;
   --bad-line: #a7291f;
   --focus: #35514a;
@@ -451,24 +452,29 @@ h3 {
 .pp-play {
   min-height: 48px;
   padding: 12px 20px;
-  background: var(--secondary);
-  color: var(--on-accent);
+  background: var(--surface);
+  color: var(--secondary-deep);
+  border: 1px solid var(--secondary);
   border-radius: var(--radius-control);
   font-weight: 700;
   cursor: pointer;
-  transition: background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .pp-play:hover {
-  background: var(--secondary-deep);
+  background: var(--secondary-soft);
+  border-color: var(--secondary-deep);
 }
 
 .pp-play:active {
-  background: #1a2c27;
+  background: var(--secondary);
+  color: var(--on-accent);
 }
 
-.pp-play[aria-pressed="false"] {
-  background: var(--secondary-deep);
+/* Playing: a tonal pine fill, still quieter than the accent download button. */
+.pp-play[aria-pressed="true"] {
+  background: var(--secondary-soft);
+  border-color: var(--secondary-deep);
 }
 
 .pp-play:disabled {
@@ -496,26 +502,29 @@ h3 {
 }
 
 .pp-quiet {
-  background: none;
-  border: 0;
-  padding: 10px 4px;
+  min-height: 44px;
+  padding: 10px 14px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-control);
   color: var(--secondary);
   font: inherit;
   font-size: 0.9375rem;
   font-weight: 600;
-  text-decoration: underline;
-  text-underline-offset: 3px;
   cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
 }
 
 .pp-quiet:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-muted);
   color: var(--secondary-deep);
 }
 
 .pp-quiet:disabled {
   color: var(--text-muted);
-  text-decoration: none;
   cursor: not-allowed;
+  opacity: 0.6;
 }
 
 .pp-progressline {

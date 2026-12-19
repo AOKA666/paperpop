@@ -321,11 +321,11 @@ try {
     ok(`touch-up tool ${v} draws`, before && after && (before.mean !== after.mean || before.sd !== after.sd), "canvas changed under stroke");
   }
   /* brush stepper + typed value (brush starts at 6: two steps up, one down) */
-  await page.locator('button[aria-label="Brush size +"]').click();
-  await page.locator('button[aria-label="Brush size +"]').click();
+  await page.locator('button[aria-label="Make the brush bigger"]').click();
+  await page.locator('button[aria-label="Make the brush bigger"]').click();
   await poll(page, async () => (((await page.locator('output[for="ppsize"]').textContent()) || "").includes("8 px") ? true : null));
   ok("brush stepper updates readout", ((await page.locator('output[for="ppsize"]').textContent()) || "").includes("8 px"), await page.locator('output[for="ppsize"]').textContent());
-  await page.locator('button[aria-label="Brush size −"]').click();
+  await page.locator('button[aria-label="Make the brush smaller"]').click();
   await poll(page, async () => (((await page.locator('output[for="ppsize"]').textContent()) || "").includes("7 px") ? true : null));
   ok("brush stepper steps down", ((await page.locator('output[for="ppsize"]').textContent()) || "").includes("7 px"), await page.locator('output[for="ppsize"]').textContent());
   await page.fill("#ppsize", "6");
