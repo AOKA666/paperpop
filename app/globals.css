@@ -64,13 +64,16 @@ h3 {
   background: var(--surface);
   border: 1px solid var(--line);
   border-radius: var(--radius);
-  padding: clamp(14px, 2.4vw, 22px);
+  padding: clamp(12px, 2.2vw, 18px);
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
 }
 
 .pp-importrow {
   display: flex;
+  /* the kit's .ss-tool-part stacks vertically; this row is a side-by-side pair */
+  flex-direction: row;
   flex-wrap: wrap;
   align-items: stretch;
   gap: 12px;
@@ -78,8 +81,15 @@ h3 {
 
 .pp-field-inline {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 6px;
   align-content: start;
+}
+
+.pp-example {
+  flex: 0 1 300px;
+  min-width: 240px;
 }
 
 .pp-lab {
@@ -91,6 +101,8 @@ h3 {
 
 .pp-select {
   appearance: none;
+  width: 100%;
+  min-width: 0;
   min-height: 44px;
   padding: 10px 36px 10px 12px;
   border: 1px solid var(--line);
@@ -115,10 +127,13 @@ h3 {
 }
 
 .pp-import {
-  flex: 1 1 260px;
+  flex: 1 1 320px;
+  min-width: 0;
   display: grid;
-  gap: 8px;
-  padding: 14px 16px;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 8px 16px;
+  padding: 12px 16px;
   border: 1.5px dashed var(--line);
   border-radius: var(--radius);
   background: var(--surface);
@@ -139,6 +154,8 @@ h3 {
 
 .pp-import-main {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  min-width: 0;
   gap: 2px;
 }
 
@@ -195,17 +212,22 @@ h3 {
 
 .pp-output {
   display: grid;
-  gap: 20px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
 }
 
 .pp-strip {
   display: flex;
+  flex-wrap: nowrap;
   gap: 8px;
   overflow-x: auto;
   padding: 2px 2px 6px;
+  scroll-snap-type: x proximity;
+  scrollbar-width: thin;
 }
 
 .pp-frame {
+  position: relative;
   flex: none;
   display: grid;
   gap: 2px;
@@ -221,6 +243,16 @@ h3 {
 
 .pp-frame:hover {
   border-color: var(--text-muted);
+}
+
+.pp-frame canvas {
+  width: 84px;
+  height: 73px;
+}
+
+.pp-frame.contact .pp-frame-ms {
+  color: var(--accent-deep);
+  font-weight: 700;
 }
 
 .pp-frame:active {
@@ -239,15 +271,22 @@ h3 {
 }
 
 .pp-frame-n {
-  font-size: 13px;
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  padding: 1px 6px;
+  background: #fffdf8;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  font-size: 0.875rem;
   font-weight: 700;
-  line-height: 1.4;
+  line-height: 1.3;
   color: var(--text);
   font-variant-numeric: tabular-nums;
 }
 
 .pp-frame-ms {
-  font-size: 13px;
+  font-size: 0.875rem;
   line-height: 1.4;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
@@ -271,6 +310,8 @@ h3 {
   display: block;
   width: 100%;
   height: auto;
+  max-height: 300px;
+  object-fit: contain;
   background: #fffdf8;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -278,14 +319,62 @@ h3 {
   cursor: crosshair;
 }
 
+@media (max-width: 720px) {
+  .pp-output {
+    display: flex;
+    flex-direction: column;
+  }
+  .pp-output > .ss-tool-part:has(> .pp-stage) {
+    display: contents;
+  }
+  .pp-actionband {
+    order: 3;
+  }
+  .pp-canvas {
+    max-height: 150px;
+  }
+  .pp-output .pp-editcol {
+    order: 4;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 10px;
+  }
+  .pp-output .pp-editcol .pp-field-inline {
+    grid-column: 1 / -1;
+  }
+  .pp-output .pp-editcol .pp-field-hint,
+  .pp-output .pp-editcol .pp-out {
+    display: none;
+  }
+  .pp-import {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .pp-example {
+    flex-basis: 100%;
+  }
+  .pp-frame {
+    width: 68px;
+    scroll-snap-align: start;
+  }
+  .pp-frame canvas {
+    width: 56px;
+    height: 49px;
+  }
+  .pp-output .pp-actions {
+    display: grid;
+    grid-template-columns: 110px minmax(0, 1fr);
+  }
+}
+
 .pp-editcol {
   display: grid;
-  gap: 16px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 10px;
   align-content: start;
 }
 
 .pp-numberfield {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 6px;
 }
 
@@ -348,6 +437,7 @@ h3 {
 
 .pp-actionband {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -600,7 +690,7 @@ h3 {
 
 @media (max-width: 720px) {
   .pp-stage {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .pp-download {
@@ -609,7 +699,7 @@ h3 {
   }
 
   .pp-footgrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
 

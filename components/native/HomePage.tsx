@@ -68,7 +68,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
 
   return (
     <>
-      <SiteHeader config={config} path="/" />
+      <SiteHeader config={config} currentPath="/" />
       <main>
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <PencilTestBench t={t} />

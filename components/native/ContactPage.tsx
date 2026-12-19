@@ -11,7 +11,7 @@ export default function ContactPage({ content, config }: NativeRouteProps) {
   const t = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader config={config} path="/contact/" />
+      <SiteHeader config={config} currentPath="/contact/" />
       <main>
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
           <ContactForm t={t} />

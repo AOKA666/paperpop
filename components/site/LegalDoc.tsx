@@ -20,7 +20,7 @@ export default function LegalDoc({
   const t = uiStringsFor(config.language);
   return (
     <>
-      <SiteHeader config={config} path={path} />
+      <SiteHeader config={config} currentPath={path} />
       <main className="ss-container pp-doc">
         <h1>{content.h1}</h1>
         <p className="pp-doc-lead">{inline(content.heroText)}</p>

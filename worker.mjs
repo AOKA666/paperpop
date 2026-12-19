@@ -196,6 +196,40 @@ async function retainedStyle(request, response, env, ctx) {
   return response;
 }
 
+// POST /api/_site/events (platform kit contract): accept the kit's single
+// event {name, path, props, sid} and keep an aggregate copy in D1
+// (shipsite_events). Aggregate mode: sid, attempt_id and checkout references
+// are never retained. Analytics must never break a page: every outcome 204.
+async function handleEvents(request, env) {
+  if (request.method !== "POST") {
+    return new Response(null, { status: 405, headers: { Allow: "POST" } });
+  }
+  let body = null;
+  try {
+    body = await request.json();
+  } catch {
+    body = null;
+  }
+  const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
+  if (!env.DB || !name) return new Response(null, { status: 204 });
+  const pathStr = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
+  const rawProps =
+    body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const props = { ...rawProps };
+  for (const k of Object.keys(props)) {
+    if (/sid|attempt|checkout|reference/i.test(k)) delete props[k];
+  }
+  try {
+    await env.DB
+      .prepare("INSERT INTO shipsite_events (name, path, props, ts) VALUES (?, ?, ?, ?)")
+      .bind(name, pathStr, JSON.stringify(props), Date.now())
+      .run();
+  } catch {
+    // storage hiccup: analytics stays silent, the visitor never sees it
+  }
+  return new Response(null, { status: 204 });
+}
+
 // POST /api/_site/contact (backend contract): store a contact message in D1
 // and rate-limit by IP, 5 per hour. No auth, no payments, no keys.
 async function handleContact(request, env) {
@@ -258,6 +292,11 @@ export default {
     // never raw JSON or an error dump.
     if (new URL(request.url).pathname === "/api/_site/contact") {
       return handleContact(request, env);
+    }
+    // POST /api/_site/events — the platform kit's aggregate analytics event.
+    // Keeps an anonymous copy in D1; never sid, attempt_id or checkout refs.
+    if (new URL(request.url).pathname === "/api/_site/events") {
+      return handleEvents(request, env);
     }
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);

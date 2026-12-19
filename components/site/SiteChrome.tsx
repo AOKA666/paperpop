@@ -1,12 +1,20 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { Brand, Footer, Header } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SiteConfig } from "@/lib/site-config";
 
 /** The site's shared header. Every page renders it at the top; the kit's
- *  Header carries the phone drawer and mounts SiteEvents on every page. */
-export function SiteHeader({ config, path }: { config: SiteConfig; path: string }) {
+ *  Header carries the phone drawer and mounts SiteEvents on every page.
+ *  aria-current comes from usePathname, so pages need not pass a path;
+ *  currentPath stays accepted for callers that already know their route. */
+export function SiteHeader({ config, currentPath }: { config: SiteConfig; currentPath?: string }) {
+  const pathname = usePathname();
   const t = uiStringsFor(config.language);
+  const raw = currentPath ?? pathname ?? "/";
+  const path = raw.length > 1 && !raw.endsWith("/") ? `${raw}/` : raw;
   const links: ReactNode[] = [
     ...config.nav.map((item) => (
       <a key={item.href} href={item.href} aria-current={path === item.href ? "page" : undefined}>

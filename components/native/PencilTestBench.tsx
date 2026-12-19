@@ -587,7 +587,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
     >
       {/* Import row: example select + the file picker */}
       <div className="ss-tool-part pp-importrow">
-        <label className="pp-field-inline">
+        <label className="pp-field-inline pp-example">
           <span className="pp-lab">{t.exampleLabel}</span>
           <select
             className="pp-select"
@@ -811,7 +811,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
             <button
               type="button"
               className="ss-secondary pp-play"
-              aria-pressed={!playing}
+              aria-pressed={playing}
               aria-label={playing ? t.pauseAria : t.playAria}
               onClick={() => setPlaying((p) => !p)}
               disabled={!hasFrames}

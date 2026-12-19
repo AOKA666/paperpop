@@ -14,7 +14,7 @@
     {
       "id": "frame-order",
       "title": "Frame order first",
-      "body": "A pencil test is only as good as its frame order, so ordering comes first. Add between 2 and 48 PNG or JPEG drawings and drag them into the sequence you drew them.",
+      "body": "A pencil test is only as good as its frame order, so ordering comes first. Add up to 48 drawings as PNG, JPEG or WebP files and drag them into the sequence you drew them.",
       "items": [
         {
           "title": "Any source",
@@ -33,15 +33,15 @@
     {
       "id": "timing-example",
       "title": "Timing you can feel",
-      "body": "Holds decide whether an action reads heavy or light. Every frame starts at 100 milliseconds, and each hold can be set anywhere from 20 to 2000 milliseconds in steps of 10.",
+      "body": "Holds decide whether an action reads heavy or light. Every frame starts at 100 milliseconds, and the hold stepper and slider set the selected frame anywhere from 20 to 2000 milliseconds in steps of 10.",
       "steps": [
         {
           "title": "Load a bouncing ball",
-          "body": "The classic first exercise: a ball drops, squashes on impact and rebounds. Six drawings are enough to feel the timing."
+          "body": "Pick Bouncing ball from the Try an example select: a ball drops, squashes on impact and rebounds, six drawings at 100 milliseconds each. A blink example is there too."
         },
         {
           "title": "Lengthen the contact frame",
-          "body": "If the bounce lands too lightly, change the frame that touches the ground from 100 to 300 milliseconds and replay the loop."
+          "body": "Select the frame that touches the ground and change its hold from 100 to 300 milliseconds, then replay the loop and feel the difference."
         },
         {
           "title": "Compare",
@@ -93,6 +93,10 @@
     {
       "question": "Do I need an account?",
       "answer": "No account or installation is needed. Open the page and start; nothing is required beyond a browser."
+    },
+    {
+      "question": "What files can I import?",
+      "answer": "PNG, JPEG and WebP images, up to 48 frames per pencil test. Photographs of paper drawings work as well as scans, and the first drawing sets the canvas size."
     },
     {
       "question": "Does it work on a phone?",
