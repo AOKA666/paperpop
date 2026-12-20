@@ -71,7 +71,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} currentPath="/" />
       <main id="main">
         <HeroTool title={content.h1} intro={inline(content.heroText)}>
-          <PencilTestBench t={t} />
+          <>
+            <p className="pp-hint">{(content as { hint?: string }).hint}</p>
+            <PencilTestBench t={t} />
+          </>
         </HeroTool>
         <p className="pp-updated">
           Last updated:{" "}

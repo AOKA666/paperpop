@@ -138,6 +138,13 @@ h3 {
   color: var(--text-muted);
 }
 
+.pp-hint {
+  margin: 0 0 var(--space-2, 8px);
+  font-size: 0.9375rem;
+  color: var(--text-muted);
+  max-width: 75ch;
+}
+
 .pp-select {
   appearance: none;
   width: 100%;
