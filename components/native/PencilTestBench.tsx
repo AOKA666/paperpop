@@ -683,40 +683,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
               onPointerCancel={onCanvasPointerUp}
             />
             <div className="pp-editcol">
-              <label className="pp-field-inline">
-                <span className="pp-lab">{t.touchUpLabel}</span>
-                <select
-                  className="pp-select"
-                  data-tool-input="pptool"
-                  value={tool}
-                  onChange={(e) => setTool(e.currentTarget.value as ToolName)}
-                >
-                  <option value="pen">{t.pen}</option>
-                  <option value="eraser">{t.eraser}</option>
-                  <option value="fill">{t.fill}</option>
-                </select>
-                <span className="pp-field-hint">{t.touchUpHint}</span>
-              </label>
-              <div className="pp-numberfield">
-                <label className="pp-lab" htmlFor="ppsize">
-                  {t.brushLabel}
-                </label>
-                <input
-                  ref={brushRef}
-                  id="ppsize"
-                  className="pp-number"
-                  type="range"
-                  min={BRUSH_MIN}
-                  max={BRUSH_MAX}
-                  step={1}
-                  data-tool-input="ppsize"
-                  defaultValue={6}
-                  onChange={(e) => setBrushSize(e.currentTarget.value)}
-                />
-                <output className="pp-out" htmlFor="ppsize">
-                  {formatMessage(t.pxValue, { v: brush })}
-                </output>
-              </div>
               <div className="pp-numberfield">
                 <label className="pp-lab" htmlFor="pphold">
                   {t.holdLabel}
@@ -739,6 +705,45 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   {formatMessage(t.msValue, { v: selectedFrame?.hold ?? 0 })}
                 </output>
               </div>
+              <details className="pp-more">
+                <summary>{t.moreOptions}</summary>
+                <div className="pp-more-body">
+                  <label className="pp-field-inline">
+                    <span className="pp-lab">{t.touchUpLabel}</span>
+                    <select
+                      className="pp-select"
+                      data-tool-input="pptool"
+                      value={tool}
+                      onChange={(e) => setTool(e.currentTarget.value as ToolName)}
+                    >
+                      <option value="pen">{t.pen}</option>
+                      <option value="eraser">{t.eraser}</option>
+                      <option value="fill">{t.fill}</option>
+                    </select>
+                    <span className="pp-field-hint">{t.touchUpHint}</span>
+                  </label>
+                  <div className="pp-numberfield">
+                    <label className="pp-lab" htmlFor="ppsize">
+                      {t.brushLabel}
+                    </label>
+                    <input
+                      ref={brushRef}
+                      id="ppsize"
+                      className="pp-number"
+                      type="range"
+                      min={BRUSH_MIN}
+                      max={BRUSH_MAX}
+                      step={1}
+                      data-tool-input="ppsize"
+                      defaultValue={6}
+                      onChange={(e) => setBrushSize(e.currentTarget.value)}
+                    />
+                    <output className="pp-out" htmlFor="ppsize">
+                      {formatMessage(t.pxValue, { v: brush })}
+                    </output>
+                  </div>
+                </div>
+              </details>
             </div>
           </div>
         </div>

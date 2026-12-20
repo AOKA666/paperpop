@@ -413,6 +413,25 @@ h3 {
   align-content: start;
 }
 
+.pp-more {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--surface);
+}
+
+.pp-more > summary {
+  cursor: pointer;
+  padding: 10px 12px;
+  font-size: 0.9rem;
+  color: var(--text-soft);
+}
+
+.pp-more-body {
+  display: grid;
+  gap: 10px;
+  padding: 0 12px 12px;
+}
+
 .pp-numberfield {
   display: grid;
   grid-template-columns: minmax(0, 1fr);

@@ -40,6 +40,7 @@ const primary = {
   eraser: "Eraser",
   fill: "Fill",
   brushLabel: "Brush size",
+  moreOptions: "More options",
   pxValue: "{v} px",
   holdLabel: "Hold on selected frame",
   holdShorter: "Hold the selected frame shorter",
