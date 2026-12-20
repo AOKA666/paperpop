@@ -316,6 +316,12 @@ export default {
     headers.set("X-Content-Type-Options", "nosniff");
     if (!preview) headers.set("X-Frame-Options", "DENY");
     else headers.delete("X-Frame-Options");
+    // Preview builds carry their route-level robots meta (the owner asked the
+    // ring-2 trust pages to be indexable), so the preview itself is kept out of
+    // the index with this header instead of the meta tag.
+    if (preview && (headers.get("Content-Type") ?? "").toLowerCase().includes("text/html")) {
+      headers.set("X-Robots-Tag", "noindex, nofollow");
+    }
     headers.set("Referrer-Policy", referrerPolicyFor(request.url));
     headers.set("Permissions-Policy", "camera=(), microphone=(self), geolocation=()");
     if (env.CF_VERSION_METADATA?.id) headers.set("X-Shipsite-Worker-Version", env.CF_VERSION_METADATA.id);

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { siteConfig, findRoute, isPreviewDeployment } from "@/lib/site-config";
+import { siteConfig, findRoute } from "@/lib/site-config";
 import { loadPageContent } from "@/lib/content-loader";
 import { PageRenderer } from "@/components/PageRenderer";
 
@@ -11,9 +11,7 @@ export async function generateMetadata(): Promise<Metadata> {
     // The same chain PageRenderer uses for pageTitle/pageDescription.
     title: content.title || homeRoute.title || content.h1,
     description: (content.description || homeRoute.description || content.heroText || content.h1).slice(0, 300),
-    robots: isPreviewDeployment()
-      ? { index: false, follow: false }
-      : { index: homeRoute.index, follow: true },
+    robots: { index: homeRoute.index, follow: true },
   };
 }
 
