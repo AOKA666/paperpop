@@ -701,20 +701,18 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                 <label className="pp-lab" htmlFor="ppsize">
                   {t.brushLabel}
                 </label>
-                <div className="pp-stepper">
-                  <input
-                    ref={brushRef}
-                    id="ppsize"
-                    className="pp-number"
-                    type="number"
-                    min={BRUSH_MIN}
-                    max={BRUSH_MAX}
-                    step={1}
-                    data-tool-input="ppsize"
-                    defaultValue={6}
-                    onChange={(e) => setBrushSize(e.currentTarget.value)}
-                  />
-                </div>
+                <input
+                  ref={brushRef}
+                  id="ppsize"
+                  className="pp-number"
+                  type="range"
+                  min={BRUSH_MIN}
+                  max={BRUSH_MAX}
+                  step={1}
+                  data-tool-input="ppsize"
+                  defaultValue={6}
+                  onChange={(e) => setBrushSize(e.currentTarget.value)}
+                />
                 <output className="pp-out" htmlFor="ppsize">
                   {formatMessage(t.pxValue, { v: brush })}
                 </output>
@@ -724,14 +722,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   {t.holdLabel}
                 </label>
                 <div className="pp-stepper">
-                  <button
-                    type="button"
-                    className="pp-step"
-                    aria-label={t.holdShorter}
-                    onClick={() => setHold(String(Math.max(HOLD_MIN, (selectedFrame?.hold ?? 100) - 10)))}
-                  >
-                    −
-                  </button>
                   <input
                     ref={holdRef}
                     id="pphold"
@@ -744,14 +734,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                     defaultValue={100}
                     onChange={(e) => setHold(e.currentTarget.value)}
                   />
-                  <button
-                    type="button"
-                    className="pp-step"
-                    aria-label={t.holdLonger}
-                    onClick={() => setHold(String(Math.min(HOLD_MAX, (selectedFrame?.hold ?? 100) + 10)))}
-                  >
-                    +
-                  </button>
                 </div>
                 <output className="pp-out" htmlFor="pphold">
                   {formatMessage(t.msValue, { v: selectedFrame?.hold ?? 0 })}

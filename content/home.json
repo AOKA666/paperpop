@@ -5,7 +5,7 @@
   "heroText": "Paperpop is a pencil test maker for hand-drawn animation: order your drawings, set how long each frame holds, and download a looping GIF of the result. Everything runs in your browser, so your drawings never leave your device, and the GIF you download carries no watermark from this site.",
   "ctas": [
     {
-      "label": "Download your pencil-test GIF",
+      "label": "Shoot your pencil test",
       "href": "/",
       "primary": true
     }
