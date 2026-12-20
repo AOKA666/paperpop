@@ -10,7 +10,7 @@
 // and readout sit inside data-tool-output. lib/shipsite-steps.ts and QA's
 // presses find the tool through these.
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { GIFEncoder, applyPalette, quantize } from "gifenc";
 import { formatMessage, type UiStrings } from "@/lib/ui-strings";
 
@@ -164,7 +164,7 @@ function floodFill(canvas: HTMLCanvasElement, x0: number, y0: number, rgb: [numb
 export default function PencilTestBench({ t }: { t: UiStrings }) {
   const [frames, setFrames] = useState<BenchFrame[]>([]);
   const [selected, setSelected] = useState(0);
-  const [liveIndex, setLiveIndex] = useState(0);
+  const displayedIndex = useRef(0);
   const [playing, setPlaying] = useState(false);
   const [example, setExample] = useState<ExampleId>("none");
   const [source, setSource] = useState<"none" | "example" | "files">("none");
@@ -222,49 +222,40 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
     }
   }, [frames]);
 
-  /** The playing loop: requestAnimationFrame walk over the holds. */
-  useEffect(() => {
-    if (!playing || frames.length === 0) return;
-    let raf = 0;
-    let last = performance.now();
-    let t = 0;
-    let lastIdx = -1;
-    let lastPush = 0;
+  // Playback paints only the canvas. The strip tracks the edit selection.
+  useLayoutEffect(() => {
+    const cv = canvasRef.current;
+    if (!cv || !frames.length) return;
+    const paint = (index: number) => {
+      drawLetterbox(cv, frames[index].canvas);
+      displayedIndex.current = index;
+    };
+    const start = Math.min(selected, frames.length - 1);
+    paint(start);
+    if (!playing) return;
+
+    const total = frames.reduce((sum, f) => sum + f.hold, 0);
+    const started = performance.now();
+    let raf: number;
     const step = (now: number) => {
-      const fs = framesRef.current;
-      const total = fs.reduce((a, f) => a + f.hold, 0) || 1;
-      t = (t + (now - last)) % total;
-      last = now;
-      let acc = 0;
-      let idx = 0;
-      for (let i = 0; i < fs.length; i += 1) {
-        acc += fs[i].hold;
-        if (t < acc) {
-          idx = i;
-          break;
-        }
+      let elapsed = Math.max(0, now - started) % total;
+      let index = start;
+      while (elapsed >= frames[index].hold) {
+        elapsed -= frames[index].hold;
+        index = (index + 1) % frames.length;
       }
-      const cv = canvasRef.current;
-      if (cv) drawLetterbox(cv, fs[idx].canvas);
-      if (idx !== lastIdx) {
-        lastIdx = idx;
-        if (now - lastPush > 60) {
-          lastPush = now;
-          setLiveIndex(idx);
-        }
-      }
+      if (index !== displayedIndex.current) paint(index);
       raf = requestAnimationFrame(step);
     };
     raf = requestAnimationFrame(step);
     return () => cancelAnimationFrame(raf);
-  }, [playing, frames]);
-
-  /** Paused (or before the first frame): show the selected frame. */
-  useEffect(() => {
-    if (playing || frames.length === 0) return;
-    const cv = canvasRef.current;
-    if (cv) drawLetterbox(cv, frames[Math.min(selected, frames.length - 1)].canvas);
   }, [playing, selected, frames, stage]);
+
+  const pause = () => {
+    setSelected(displayedIndex.current);
+    setPlaying(false);
+    return displayedIndex.current;
+  };
 
   /** Keep the number fields in step with the selection and its values. */
   useEffect(() => {
@@ -278,7 +269,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
     const next = kind === "bounce" ? bounceFrames() : blinkFrames();
     setFrames(next);
     setSelected(0);
-    setLiveIndex(0);
+    displayedIndex.current = 0;
     setSource("example");
     setExample(kind);
     setStage({ w: EX_W, h: EX_H });
@@ -296,7 +287,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
   const clearBench = useCallback(() => {
     setFrames([]);
     setSelected(0);
-    setLiveIndex(0);
+    displayedIndex.current = 0;
     setPlaying(false);
     setSource("none");
     setExample("none");
@@ -454,8 +445,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
 
   const onCanvasPointerDown = (e: React.PointerEvent<HTMLCanvasElement>) => {
     if (framesRef.current.length === 0) return;
-    if (playingRef.current) setPlaying(false);
-    const i = selectedRef.current;
+    const i = playingRef.current ? pause() : selectedRef.current;
     const f = framesRef.current[i];
     if (!f) return;
     const { w: W, h: H } = stageRef.current;
@@ -545,7 +535,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
     setRunState("success");
   };
 
-  const current = frames[Math.min(playing ? liveIndex : selected, Math.max(frames.length - 1, 0))];
 
   return (
     <section
@@ -628,7 +617,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   if (dragIndexRef.current !== null && dragIndexRef.current !== i) moveFrame(dragIndexRef.current, i);
                   dragIndexRef.current = null;
                 }}
-                className={`pp-frame${i === selected ? " sel" : ""}${playing && i === liveIndex ? " live" : ""}${f.contact ? " contact" : ""}`}
+                className={`pp-frame${i === selected ? " sel" : ""}${f.contact ? " contact" : ""}`}
                 aria-pressed={i === selected}
                 aria-label={formatMessage(t.frameThumb, { n: i + 1, ms: f.hold })}
                 title={f.name}
@@ -756,10 +745,11 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
               className="ss-secondary pp-play"
               aria-pressed={playing}
               aria-label={playing ? t.pauseAria : t.playAria}
-              onClick={() => setPlaying((p) => !p)}
+              onClick={() => playing ? pause() : setPlaying(true)}
               disabled={!hasFrames}
             >
-              {playing ? t.pause : t.play}
+              <span aria-hidden={playing}>{t.play}</span>
+              <span aria-hidden={!playing}>{t.pause}</span>
             </button>
             <button
               type="button"

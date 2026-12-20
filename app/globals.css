@@ -306,10 +306,6 @@ h3 {
   padding: 3px 3px 2px;
 }
 
-.pp-frame.live {
-  outline: 2px solid var(--secondary);
-  outline-offset: 1px;
-}
 
 .pp-frame-n {
   position: absolute;
@@ -510,6 +506,8 @@ h3 {
 }
 
 .pp-play {
+  display: inline-grid;
+  place-items: center;
   min-height: 48px;
   padding: 12px 20px;
   background: var(--surface);
@@ -519,6 +517,14 @@ h3 {
   font-weight: 700;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.pp-play > span {
+  grid-area: 1 / 1;
+}
+
+.pp-play > span[aria-hidden="true"] {
+  visibility: hidden;
 }
 
 .pp-play:hover {
