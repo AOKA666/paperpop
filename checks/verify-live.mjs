@@ -320,38 +320,24 @@ try {
     const after = await canvasStats(page);
     ok(`touch-up tool ${v} draws`, before && after && (before.mean !== after.mean || before.sd !== after.sd), "canvas changed under stroke");
   }
-  /* brush stepper + typed value (brush starts at 6: two steps up, one down) */
-  await page.locator('button[aria-label="Make the brush bigger"]').click();
-  await page.locator('button[aria-label="Make the brush bigger"]').click();
+  /* typed brush size (the stepper buttons were removed for the control budget) */
+  await page.fill("#ppsize", "8");
+  await page.keyboard.press("Tab");
   await poll(page, async () => (((await page.locator('output[for="ppsize"]').textContent()) || "").includes("8 px") ? true : null));
-  ok("brush stepper updates readout", ((await page.locator('output[for="ppsize"]').textContent()) || "").includes("8 px"), await page.locator('output[for="ppsize"]').textContent());
-  await page.locator('button[aria-label="Make the brush smaller"]').click();
-  await poll(page, async () => (((await page.locator('output[for="ppsize"]').textContent()) || "").includes("7 px") ? true : null));
-  ok("brush stepper steps down", ((await page.locator('output[for="ppsize"]').textContent()) || "").includes("7 px"), await page.locator('output[for="ppsize"]').textContent());
+  ok("brush typed value applies", ((await page.locator('output[for="ppsize"]').textContent()) || "").includes("8 px"), await page.locator('output[for="ppsize"]').textContent());
   await page.fill("#ppsize", "6");
   await page.keyboard.press("Tab");
   await poll(page, async () => ((await page.locator('output[for="ppsize"]').textContent()).includes("6 px") ? true : null));
   ok("brush typed value applies", ((await page.locator('output[for="ppsize"]').textContent()) || "").includes("6 px"), "readout follows input");
 
-  /* add blank + clear frame */
-  await page.locator(".pp-quiet", { hasText: /blank/i }).click();
-  await poll(page, async () => ((await page.locator(".pp-frame").count()) === 7 ? true : null));
-  ok("add blank frame", (await page.locator(".pp-frame").count()) === 7, "7 thumbs after add");
-  await page.locator(".pp-frame").nth(6).click();
-  const blankBefore = await canvasStats(page);
-  await page.locator(".pp-quiet", { hasText: /clear/i }).click();
-  await page.waitForTimeout(200);
-  const blankAfter = await canvasStats(page);
-  ok("clear frame blanks it", blankBefore && blankAfter && blankAfter.sd < blankBefore.sd + 2 && blankAfter.mean >= blankBefore.mean, `sd ${blankAfter?.sd?.toFixed(1)}`);
-
   /* download the edited loop and parse it */
   const got = await grabDownload(page, () => page.locator(".pp-download").click());
   const gif = parseGif(got.buf);
   const isGif = /^GIF8/.test(got.buf.slice(0, 6).toString("latin1"));
-  downloads.push({ name: "gif", ok: isGif && gif.frames.length === 7, type: got.buf.slice(0, 6).toString("latin1"), bytes: got.buf.length });
+  downloads.push({ name: "gif", ok: isGif && gif.frames.length === 6, type: got.buf.slice(0, 6).toString("latin1"), bytes: got.buf.length });
   ok("gif download type", isGif, `${got.suggested} ${got.buf.length} B`);
-  ok("gif frame count follows edits", gif.frames.length === 7, `descriptors=${gif.frames.length}`);
-  ok("gif delays match holds", gif.frames.length === 7 && gif.frames.every((d) => Math.abs(d - 100) <= 20), gif.frames.join(","));
+  ok("gif frame count follows edits", gif.frames.length === 6, `descriptors=${gif.frames.length}`);
+  ok("gif delays match holds", gif.frames.length === 6 && gif.frames.every((d) => Math.abs(d - 100) <= 20), gif.frames.join(","));
   ok("gif loops forever", gif.loop === 0, `loop=${gif.loop}`);
   ok("gif dims are the stage dims", gif.w === 512 && gif.h === 448, `${gif.w}x${gif.h}`);
 

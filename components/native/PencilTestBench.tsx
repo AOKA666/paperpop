@@ -392,34 +392,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
     setSelected(j);
   };
 
-  const addBlank = () => {
-    seqRef.current += 1;
-    const blank: BenchFrame = {
-      id: `blank-${seqRef.current}`,
-      name: "blank",
-      hold: 100,
-      canvas: paperCanvas(stageRef.current.w, stageRef.current.h),
-    };
-    setFrames((fs) => [...fs, blank]);
-    setSelected(framesRef.current.length);
-    setPlaying(false);
-    setRunState("success");
-    setNotice(null);
-  };
-
-  const clearFrame = () => {
-    const i = selectedRef.current;
-    const f = framesRef.current[i];
-    if (!f) return;
-    const ctx = f.canvas.getContext("2d");
-    if (ctx) {
-      ctx.fillStyle = PAPER;
-      ctx.fillRect(0, 0, f.canvas.width, f.canvas.height);
-    }
-    setFrames((fs) => fs.map((x, xi) => (xi === i ? { ...x } : x)));
-    setNotice(null);
-  };
-
   const setHold = (raw: string) => {
     const v = Number(raw);
     if (!Number.isFinite(v)) return;
@@ -730,14 +702,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                   {t.brushLabel}
                 </label>
                 <div className="pp-stepper">
-                  <button
-                    type="button"
-                    className="pp-step"
-                    aria-label={t.brushSmaller}
-                    onClick={() => setBrushSize(String(Math.max(BRUSH_MIN, brush - 1)))}
-                  >
-                    −
-                  </button>
                   <input
                     ref={brushRef}
                     id="ppsize"
@@ -750,14 +714,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
                     defaultValue={6}
                     onChange={(e) => setBrushSize(e.currentTarget.value)}
                   />
-                  <button
-                    type="button"
-                    className="pp-step"
-                    aria-label={t.brushBigger}
-                    onClick={() => setBrushSize(String(Math.min(BRUSH_MAX, brush + 1)))}
-                  >
-                    +
-                  </button>
                 </div>
                 <output className="pp-out" htmlFor="ppsize">
                   {formatMessage(t.pxValue, { v: brush })}
@@ -833,12 +789,6 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
               }}
             >
               {progress ? t.encodingFrame.replace("{i}", String(progress.done)).replace("{n}", String(progress.total)) : t.download}
-            </button>
-            <button type="button" className="pp-quiet" onClick={addBlank} disabled={!hasFrames}>
-              {t.addBlank}
-            </button>
-            <button type="button" className="pp-quiet" onClick={clearFrame} disabled={!hasFrames}>
-              {t.clearFrame}
             </button>
           </div>
           {!hasFrames ? <p className="ss-hint pp-download-hint">{t.downloadHint}</p> : null}

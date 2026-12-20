@@ -1,6 +1,19 @@
 @import "tailwindcss";
 @import "./frame-theme.css";
 
+/* FAQ: separate the rows with space, not hairlines (post-launch review,
+   2026-12: lines are only for real tables and form fields). */
+.ss-faq {
+  border-block-start: 0;
+  row-gap: 6px;
+}
+.ss-faq-item,
+.ss-faq-item > summary,
+.ss-faq-item > :last-child {
+  border-block-end: 0;
+  border-block-start: 0;
+}
+
 @theme inline {
   --color-background: var(--background);
   --color-surface: var(--surface);
