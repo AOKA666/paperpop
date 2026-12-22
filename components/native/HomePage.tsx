@@ -54,7 +54,7 @@ export default function HomePage({ content, config }: NativeRouteProps) {
   const cta = content.ctas.find((c) => c.primary) ?? content.ctas[0];
 
   const render = (s: (typeof content.sections)[number]) => (
-    <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)}>
+    <Section key={s.id} id={s.id} title={s.title} lead={inline(s.body)} className="pp-narrow">
       {s.steps ? (
         <>
           <Points items={s.steps.map((step) => ({ title: step.title, text: step.body }))} ordered />
@@ -62,6 +62,22 @@ export default function HomePage({ content, config }: NativeRouteProps) {
         </>
       ) : s.items ? (
         <Points items={s.items.map((item) => ({ title: item.title, text: item.body }))} />
+      ) : null}
+      {s.id === "export-limits" ? (
+        <figure className="pp-figure">
+          {/* The page's one planned image: overlapping pencil frames, the
+              onion-skin read the exported GIF preserves. */}
+          <img
+            src="/images/pencil-frames.png"
+            alt="Several pencil frame outlines overlapping like onion-skin layers"
+            width={420}
+            height={420}
+            loading="lazy"
+          />
+          <figcaption>
+            Neighbouring frames ghosted over each other, the way a pencil test lets you check for a missing drawing.
+          </figcaption>
+        </figure>
       ) : null}
     </Section>
   );

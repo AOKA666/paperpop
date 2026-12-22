@@ -1,1 +1,18 @@
-{}
+{
+  "/images/pencil-frames.png": {
+    "width": 420,
+    "height": 420,
+    "variants": [
+      {
+        "src": "/images/derived/pencil-frames.w420.avif",
+        "width": 420,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/pencil-frames.w420.webp",
+        "width": 420,
+        "format": "webp"
+      }
+    ]
+  }
+}
