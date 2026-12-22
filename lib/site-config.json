@@ -764,8 +764,14 @@
   ],
   "footerNote": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher or its PaperPop studio. Your drawings are processed on your own device and are never uploaded.",
   "attribution": false,
+  "contactEmail": "hello@paperpop.site",
   "analyticsTags": {
-    "ga4": "G-HCGQDVSVPR"
+    "ga4": "G-HCGQDVSVPR",
+    "clarity": "zwdh7dvl9f",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "paperpop.site"
+    }
   },
   "googleSiteVerification": "iqaIt7QICGH6yXEkmAcryGCulWMI4YfwUqO8Z90n19k"
 }
