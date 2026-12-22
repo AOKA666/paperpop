@@ -723,6 +723,14 @@ main :where(p, li, figcaption) {
   text-wrap: pretty;
 }
 
+/* One measure for every reading block outside the tool itself (post-launch
+   finding 5): sections set prose and headings to the same line length. */
+main .ss-section :where(p, li, h2, h3),
+main > .ss-hero > .ss-container > :where(p) {
+  max-inline-size: var(--pp-measure);
+}
+
+
 /* ---- Legal and document pages ------------------------------------------ */
 
 .pp-doc {
@@ -794,6 +802,20 @@ main :where(p, li, figcaption) {
    page's paragraphs, so right edges line up block to block. */
 .pp-narrow .ss-container {
   inline-size: min(100%, var(--pp-measure));
+}
+
+/* Titles sit above the copy they name: the kit's hero h1 (one step under a
+   section's) read smaller than body text on the document pages, so every
+   page's h1 takes the display size. */
+main > .ss-hero h1, main > .pp-doc > h1, main.pp-doc > h1 {
+  font-size: var(--step-4);
+}
+
+/* The hero already closes with the section's own spacing token, so the first
+   section after it drops its opening padding too — the same reset the kit
+   gives two touching sections, keeping one gap between every pair. */
+main > .ss-hero + .ss-section:not(.ss-band) {
+  padding-block-start: 0;
 }
 
 .pp-figure figcaption {
