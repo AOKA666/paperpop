@@ -2,7 +2,7 @@
   "title": "Paperpop | Pencil Test Maker for Drawings",
   "description": "Arrange PNG, JPEG or WebP drawings, set each hold, and download a looping GIF of your pencil test. No watermark added.",
   "h1": "Paperpop — Pencil Test Maker",
-  "heroText": "Paperpop is a pencil test maker for hand-drawn animation: order your drawings, set how long each frame holds, and download a looping GIF of the result. Everything runs in your browser, so your drawings never leave your device, and the GIF you download carries no watermark from this site.",
+  "heroText": "A web pencil test tool: order your frames, adjust each hold, and export a looping GIF — all on this page.",
   "ctas": [
     {
       "label": "Shoot your pencil test",
@@ -52,7 +52,7 @@
     {
       "id": "export-limits",
       "title": "The GIF you take away",
-      "body": "The download is a looping GIF that preserves your frame order and every hold time you set, and no watermark is added.",
+      "body": "The download is a looping GIF that preserves your frame order and every hold time you set, and no watermark is added. Open it and use it right away — nothing to install.",
       "items": [
         {
           "title": "Up to 256 colors",
@@ -109,6 +109,14 @@
     {
       "question": "How do I report a result that looks wrong?",
       "answer": "Write through the contact form. Include the number of frames, the hold values you set, and what you expected to see."
+    },
+    {
+      "question": "Do I need to install an app?",
+      "answer": "No. Paperpop runs right in a browser tab — open the page and start."
+    },
+    {
+      "question": "What do I download here?",
+      "answer": "Your looping GIF file — the finished pencil test saved with the Download GIF button."
     }
   ],
   "schema": {
