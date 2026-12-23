@@ -28,6 +28,14 @@ type BenchFrame = {
 
 const PAPER = "#ffffff";
 const INK = "#26312c";
+const GRAPHITE_MID = "rgba(38, 49, 44, 0.55)";
+const GRAPHITE_LIGHT = "rgba(38, 49, 44, 0.24)";
+const BLUE_PENCIL = "rgba(74, 118, 164, 0.45)";
+const BLUE_PENCIL_FAINT = "rgba(74, 118, 164, 0.24)";
+const RED_PENCIL = "#c9342a";
+const RED_PENCIL_SOFT = "rgba(201, 52, 42, 0.28)";
+const PEG_LINE = "rgba(53, 81, 74, 0.36)";
+const PEG_FILL = "#f1efe7";
 const EX_W = 512;
 const EX_H = 448;
 const MAX_FRAMES = 48;
@@ -36,6 +44,76 @@ const HOLD_MIN = 20;
 const HOLD_MAX = 2000;
 const BRUSH_MIN = 1;
 const BRUSH_MAX = 30;
+
+/** Deterministic pseudo-random helper so pencil jitter never flickers. */
+function hash01(seed: number): number {
+  const s = Math.sin(seed * 127.1 + 311.7) * 43758.5453123;
+  return s - Math.floor(s);
+}
+
+/** Draw the animation paper border, ACME 3-hole peg bar, and frame number. */
+function drawAnimationSheet(
+  ctx: CanvasRenderingContext2D,
+  w: number,
+  h: number,
+  frameNumber: number,
+  totalFrames: number,
+  isKey = false
+): void {
+  ctx.save();
+  // Subtle paper sheet margin border
+  ctx.strokeStyle = "rgba(120, 118, 108, 0.22)";
+  ctx.lineWidth = 1.5;
+  ctx.strokeRect(12, 12, w - 24, h - 24);
+
+  // Classic ACME 3-hole peg bar along top edge
+  const py = 28;
+  const cx = w / 2;
+  ctx.fillStyle = PEG_FILL;
+  ctx.strokeStyle = PEG_LINE;
+  ctx.lineWidth = 1.4;
+  // Center round peg hole
+  ctx.beginPath();
+  ctx.arc(cx, py, 6.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.stroke();
+  // Left & right slotted peg holes
+  for (const dir of [-1, 1]) {
+    const sx = cx + dir * 74;
+    const sw = 32;
+    const sh = 11;
+    const r = sh / 2;
+    ctx.beginPath();
+    ctx.roundRect(sx - sw / 2, py - r, sw, sh, r);
+    ctx.fill();
+    ctx.stroke();
+  }
+
+  // Subtle corner frame number (exposure sheet mark)
+  const bx = w - 34;
+  const by = 30;
+  if (isKey) {
+    ctx.fillStyle = "rgba(201, 52, 42, 0.11)";
+    ctx.strokeStyle = "rgba(201, 52, 42, 0.7)";
+    ctx.lineWidth = 1.8;
+    ctx.beginPath();
+    ctx.arc(bx, by, 14, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.stroke();
+  } else {
+    ctx.strokeStyle = "rgba(53, 81, 74, 0.3)";
+    ctx.lineWidth = 1.3;
+    ctx.beginPath();
+    ctx.arc(bx, by, 13, 0, Math.PI * 2);
+    ctx.stroke();
+  }
+  ctx.fillStyle = isKey ? RED_PENCIL : "rgba(38, 49, 44, 0.68)";
+  ctx.font = '700 15px "Familjen Grotesk", system-ui, sans-serif';
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(String(frameNumber), bx, by + 0.5);
+  ctx.restore();
+}
 
 /** Blank paper canvas with art drawn on it. Client-only (needs document). */
 function paperCanvas(w: number, h: number, art?: (ctx: CanvasRenderingContext2D, w: number, h: number) => void): HTMLCanvasElement {
@@ -63,123 +141,589 @@ function drawLetterbox(target: HTMLCanvasElement, source: HTMLCanvasElement): vo
   ctx.drawImage(source, (target.width - w) / 2, (target.height - h) / 2, w, h);
 }
 
-/** The bouncing ball: six poses, contact squash on frame 4 (draft drawing). */
+/** The bouncing ball: six hand-drawn pencil test poses following a real
+ *  parabolic gravity arc with ACME peg bar, blue-pencil spacing guide,
+ *  rotating stripe volume, squash & stretch, hatched shading, dynamic
+ *  ground shadows, and a red-accented contact squash frame. */
 function bounceFrames(): BenchFrame[] {
-  const poses: { x: number; y: number; r?: number; rx?: number; ry?: number }[] = [
-    { x: 14, y: 14, r: 10 },
-    { x: 22, y: 8, r: 10 },
-    { x: 30, y: 4, r: 10 },
-    { x: 36, y: 46, rx: 13, ry: 8 },
-    { x: 44, y: 8, r: 10 },
-    { x: 52, y: 24, r: 10 },
+  const GROUND_Y = 378;
+  // Real parabolic physics curves: drop apex -> impact -> slightly lower rebound apex
+  // Keep apexes cleanly clear of the corner frame badges in both stage & thumbnails
+  const dropAt = (t: number) => ({
+    x: 92 + 168 * t,
+    y: 138 + 209 * t * t,
+    vx: 168,
+    vy: 418 * t,
+  });
+  const riseAt = (u: number) => ({
+    x: 260 + 160 * u,
+    y: 168 + 179 * (1 - u) * (1 - u),
+    vx: 160,
+    vy: -358 * (1 - u),
+  });
+
+  const d0 = dropAt(0.0);
+  const d1 = dropAt(0.45);
+  const d2 = dropAt(0.78);
+  const r1 = riseAt(0.44);
+  const r2 = riseAt(1.0);
+
+  const poses: {
+    cx: number;
+    cy: number;
+    rx: number;
+    ry: number;
+    rot: number;
+    spin: number;
+    shadowW: number;
+    shadowA: number;
+    hold: number;
+    mode: "drop" | "fall" | "impact" | "rebound" | "apex";
+  }[] = [
+    { cx: d0.x, cy: d0.y, rx: 46, ry: 46, rot: 0, spin: -0.4, shadowW: 23, shadowA: 0.14, hold: 160, mode: "drop" },
+    { cx: d1.x, cy: d1.y, rx: 39, ry: 53, rot: Math.atan2(d1.vy, d1.vx) - Math.PI / 2, spin: 0.18, shadowW: 32, shadowA: 0.22, hold: 90, mode: "fall" },
+    { cx: d2.x, cy: d2.y, rx: 35, ry: 58, rot: Math.atan2(d2.vy, d2.vx) - Math.PI / 2, spin: 0.78, shadowW: 48, shadowA: 0.35, hold: 60, mode: "fall" },
+    { cx: 260, cy: 347, rx: 66, ry: 31, rot: 0, spin: 1.32, shadowW: 78, shadowA: 0.56, hold: 180, mode: "impact" },
+    { cx: r1.x, cy: r1.y, rx: 37, ry: 54, rot: Math.atan2(r1.vy, r1.vx) + Math.PI / 2, spin: 2.04, shadowW: 34, shadowA: 0.22, hold: 70, mode: "rebound" },
+    { cx: r2.x, cy: r2.y, rx: 44, ry: 44, rot: 0, spin: 2.75, shadowW: 22, shadowA: 0.14, hold: 150, mode: "apex" },
   ];
+
   return poses.map((p, i) => ({
     id: `bounce-${i}`,
     name: i === 3 ? "contact" : `bounce ${i + 1}`,
-    hold: 100,
+    hold: p.hold,
     contact: i === 3,
     canvas: paperCanvas(EX_W, EX_H, (ctx, w, h) => {
-      const sx = w / 64;
-      const sy = h / 56;
-      // Pencil rough: stroke-only ball, thin ground, motion arcs, impact lines.
+      const isContact = i === 3;
+      drawAnimationSheet(ctx, w, h, i + 1, poses.length, isContact);
+
+      // 1. Exact parabolic non-photo blue trajectory arc & spacing ticks
+      ctx.save();
+      ctx.strokeStyle = BLUE_PENCIL_FAINT;
+      ctx.lineWidth = 2.2;
+      ctx.setLineDash([7, 7]);
+      ctx.beginPath();
+      for (let s = 0; s <= 24; s++) {
+        const pt = dropAt(s / 24);
+        if (s === 0) ctx.moveTo(pt.x, pt.y);
+        else ctx.lineTo(pt.x, pt.y);
+      }
+      for (let s = 1; s <= 24; s++) {
+        const pt = riseAt(s / 24);
+        ctx.lineTo(pt.x, pt.y);
+      }
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // Tiny spacing ticks for every frame center on the sheet
+      poses.forEach((pt, idx) => {
+        ctx.strokeStyle = idx === i ? (isContact ? RED_PENCIL : BLUE_PENCIL) : BLUE_PENCIL_FAINT;
+        ctx.lineWidth = idx === i ? 2 : 1.3;
+        ctx.beginPath();
+        ctx.arc(pt.cx, pt.cy, idx === i ? 4.5 : 3, 0, Math.PI * 2);
+        ctx.stroke();
+      });
+      ctx.restore();
+
+      // 2. Ground plane + sketchy pencil floor hatching
+      ctx.save();
       ctx.strokeStyle = INK;
-      ctx.lineWidth = Math.max(1.6, 1.1 * sx);
-      // thin ground line
+      ctx.lineCap = "round";
+      ctx.lineWidth = 3;
       ctx.beginPath();
-      ctx.moveTo(6 * sx, 52 * sy);
-      ctx.lineTo(58 * sx, 52 * sy);
+      ctx.moveTo(32, GROUND_Y);
+      ctx.lineTo(w - 32, GROUND_Y);
       ctx.stroke();
-      const cx = p.x * sx;
-      const cy = p.y * sy;
-      ctx.lineWidth = Math.max(2, 1.5 * sx);
+      // Subtle second hand-drawn pass
+      ctx.strokeStyle = GRAPHITE_MID;
+      ctx.lineWidth = 1.4;
       ctx.beginPath();
-      if (p.rx && p.ry) ctx.ellipse(cx, cy, p.rx * sx, p.ry * sy, 0, 0, Math.PI * 2);
-      else ctx.arc(cx, cy, (p.r ?? 10) * sx, 0, Math.PI * 2);
+      ctx.moveTo(34, GROUND_Y + 2.5);
+      ctx.lineTo(w - 36, GROUND_Y + 1.5);
       ctx.stroke();
-      // a couple of short motion arcs above the ball on rising frames (1–2)
-      if (i === 1 || i === 2) {
-        ctx.lineWidth = Math.max(1.2, 0.9 * sx);
-        for (let k = 0; k < 2; k++) {
-          const ay = cy - ((p.r ?? 10) * sx + 8 * sx) - k * 6 * sx;
-          const ax = cx - 9 * sx;
+      // Ground shadow strip diagonal hatching
+      ctx.strokeStyle = "rgba(38, 49, 44, 0.14)";
+      ctx.lineWidth = 1.2;
+      for (let hx = 40; hx < w - 36; hx += 12) {
+        const len = 10 + hash01(hx * 0.37) * 6;
+        ctx.beginPath();
+        ctx.moveTo(hx, GROUND_Y + 2);
+        ctx.lineTo(hx - len * 0.85, GROUND_Y + len);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Cast ground shadow directly beneath the ball
+      ctx.save();
+      ctx.fillStyle = `rgba(38, 49, 44, ${p.shadowA})`;
+      ctx.beginPath();
+      ctx.ellipse(p.cx, GROUND_Y + 3, p.shadowW, isContact ? 6.5 : 4.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      // Crisp hatched strokes inside shadow on contact
+      if (p.shadowW > 24) {
+        ctx.strokeStyle = `rgba(38, 49, 44, ${Math.min(0.42, p.shadowA)})`;
+        ctx.lineWidth = 1.3;
+        for (let sx = -p.shadowW + 8; sx <= p.shadowW - 8; sx += 9) {
           ctx.beginPath();
-          ctx.moveTo(ax, ay + 3 * sx);
-          ctx.quadraticCurveTo(ax + 9 * sx, ay - 3 * sx, ax + 18 * sx, ay + 2 * sx);
+          ctx.moveTo(p.cx + sx, GROUND_Y + 1);
+          ctx.lineTo(p.cx + sx - 4, GROUND_Y + (isContact ? 8 : 5.5));
           ctx.stroke();
         }
       }
-      // contact: 2–3 short impact lines at the sides of the squashed ellipse
-      if (i === 3) {
-        ctx.lineWidth = Math.max(1.4, 1.1 * sx);
-        const rx = (p.rx ?? 13) * sx;
-        const ry = (p.ry ?? 8) * sy;
-        const lines: [number, number, number, number][] = [
-          [cx - rx - 12 * sx, cy + ry * 0.6, cx - rx - 2 * sx, cy + ry * 0.2],
-          [cx + rx + 2 * sx, cy + ry * 0.2, cx + rx + 12 * sx, cy + ry * 0.6],
-          [cx - rx - 10 * sx, cy + ry + 4 * sx, cx - rx - 1 * sx, cy + ry * 0.9],
+      ctx.restore();
+
+      // 4. Motion streaks / impact bursts / dust puffs
+      ctx.save();
+      ctx.lineCap = "round";
+      if (p.mode === "fall") {
+        // Tapered speed lines trailing upward behind the falling ball
+        ctx.strokeStyle = GRAPHITE_MID;
+        for (let k = -1; k <= 1; k++) {
+          const offset = k * (p.rx * 0.72);
+          const len = i === 2 ? 42 - Math.abs(k) * 10 : 28 - Math.abs(k) * 7;
+          const baseAngle = p.rot - Math.PI / 2;
+          const ox = p.cx + Math.cos(baseAngle) * (p.ry + 6) + Math.cos(p.rot) * offset;
+          const oy = p.cy + Math.sin(baseAngle) * (p.ry + 6) + Math.sin(p.rot) * offset;
+          ctx.lineWidth = k === 0 ? 2.4 : 1.7;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(ox + Math.cos(baseAngle) * len, oy + Math.sin(baseAngle) * len);
+          ctx.stroke();
+        }
+      } else if (p.mode === "rebound") {
+        // Speed lines trailing downward back toward the impact point
+        ctx.strokeStyle = GRAPHITE_MID;
+        for (let k = -1; k <= 1; k++) {
+          const offset = k * (p.rx * 0.7);
+          const len = 36 - Math.abs(k) * 8;
+          const baseAngle = p.rot + Math.PI / 2;
+          const ox = p.cx + Math.cos(baseAngle) * (p.ry + 6) + Math.cos(p.rot) * offset;
+          const oy = p.cy + Math.sin(baseAngle) * (p.ry + 6) + Math.sin(p.rot) * offset;
+          ctx.lineWidth = k === 0 ? 2.4 : 1.7;
+          ctx.beginPath();
+          ctx.moveTo(ox, oy);
+          ctx.lineTo(ox + Math.cos(baseAngle) * len, oy + Math.sin(baseAngle) * len);
+          ctx.stroke();
+        }
+      } else if (p.mode === "drop" || p.mode === "apex") {
+        // Soft curved hang-time motion arc
+        ctx.strokeStyle = GRAPHITE_LIGHT;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        if (p.mode === "drop") {
+          ctx.arc(p.cx + 12, p.cy + 14, p.rx + 18, Math.PI * 1.05, Math.PI * 1.52);
+        } else {
+          ctx.arc(p.cx - 8, p.cy + 16, p.rx + 18, Math.PI * 1.48, Math.PI * 1.92);
+        }
+        ctx.stroke();
+      } else if (p.mode === "impact") {
+        // Red-accented impact burst lines & playful pencil dust puffs
+        ctx.strokeStyle = RED_PENCIL;
+        ctx.lineWidth = 2.6;
+        const rays: [number, number, number, number][] = [
+          [p.cx - p.rx - 28, p.cy + 8, p.cx - p.rx - 10, p.cy + 13],
+          [p.cx - p.rx - 22, p.cy - 12, p.cx - p.rx - 8, p.cy - 4],
+          [p.cx + p.rx + 10, p.cy + 13, p.cx + p.rx + 28, p.cy + 8],
+          [p.cx + p.rx + 8, p.cy - 4, p.cx + p.rx + 22, p.cy - 12],
         ];
-        for (const [x1, y1, x2, y2] of lines) {
+        for (const [x1, y1, x2, y2] of rays) {
           ctx.beginPath();
           ctx.moveTo(x1, y1);
           ctx.lineTo(x2, y2);
           ctx.stroke();
         }
+        // Subtle red squash emphasis chevron above the ball
+        ctx.strokeStyle = RED_PENCIL;
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        ctx.moveTo(p.cx, p.cy - p.ry - 26);
+        ctx.lineTo(p.cx, p.cy - p.ry - 8);
+        ctx.moveTo(p.cx - 8, p.cy - p.ry - 16);
+        ctx.lineTo(p.cx, p.cy - p.ry - 8);
+        ctx.lineTo(p.cx + 8, p.cy - p.ry - 16);
+        ctx.stroke();
+        // Little dust puffs curling left & right along the floor
+        ctx.strokeStyle = GRAPHITE_MID;
+        ctx.lineWidth = 1.9;
+        for (const dir of [-1, 1]) {
+          const dx = p.cx + dir * (p.rx + 22);
+          ctx.beginPath();
+          ctx.arc(dx, GROUND_Y - 7, 7, dir < 0 ? Math.PI * 0.45 : Math.PI * 0.05, dir < 0 ? Math.PI * 1.45 : Math.PI * 1.05);
+          ctx.stroke();
+          ctx.beginPath();
+          ctx.arc(dx + dir * 13, GROUND_Y - 4, 4.5, Math.PI * 0.9, Math.PI * 2.05);
+          ctx.stroke();
+        }
       }
+      ctx.restore();
+
+      // 5. The ball itself: paper fill, rotating stripe band, hatching shadow, sketchy double contour
+      ctx.save();
+      ctx.translate(p.cx, p.cy);
+      ctx.rotate(p.rot);
+
+      // Clean silhouette clip & bright fill
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+      ctx.fillStyle = isContact ? "#fff8f6" : "#fcfbf7";
+      ctx.fill();
+
+      ctx.save();
+      ctx.clip();
+
+      // Bold curved equator stripe band that visibly spins across frames
+      const bandColor = isContact ? RED_PENCIL : "#35514a";
+      const bandTilt = Math.sin(p.spin) * (p.rx * 0.42);
+      const bandShift = Math.cos(p.spin) * (p.ry * 0.25);
+      ctx.fillStyle = isContact ? "rgba(201, 52, 42, 0.22)" : "rgba(53, 81, 74, 0.14)";
+      ctx.beginPath();
+      ctx.moveTo(-p.rx - 10, bandShift - 11 + bandTilt * 0.35);
+      ctx.quadraticCurveTo(0, bandShift + 8 - bandTilt * 0.4, p.rx + 10, bandShift - 11 - bandTilt * 0.35);
+      ctx.lineTo(p.rx + 10, bandShift + 11 - bandTilt * 0.35);
+      ctx.quadraticCurveTo(0, bandShift + 30 - bandTilt * 0.4, -p.rx - 10, bandShift + 11 + bandTilt * 0.35);
+      ctx.closePath();
+      ctx.fill();
+
+      ctx.strokeStyle = bandColor;
+      ctx.lineWidth = 2.4;
+      ctx.beginPath();
+      ctx.moveTo(-p.rx - 6, bandShift - 11 + bandTilt * 0.35);
+      ctx.quadraticCurveTo(0, bandShift + 8 - bandTilt * 0.4, p.rx + 6, bandShift - 11 - bandTilt * 0.35);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-p.rx - 6, bandShift + 11 + bandTilt * 0.35);
+      ctx.quadraticCurveTo(0, bandShift + 30 - bandTilt * 0.4, p.rx + 6, bandShift + 11 - bandTilt * 0.35);
+      ctx.stroke();
+
+      // Small circular panel mark that rotates across the ball to sell the spin
+      const dotX = Math.sin(p.spin + 0.5) * (p.rx * 0.55);
+      const dotY = -Math.cos(p.spin + 0.5) * (p.ry * 0.38);
+      ctx.fillStyle = isContact ? RED_PENCIL : INK;
+      ctx.beginPath();
+      ctx.ellipse(dotX, dotY, 6, 4.8, 0.25, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Diagonal graphite cross-hatch shading crescent on lower-right
+      ctx.strokeStyle = isContact ? RED_PENCIL_SOFT : "rgba(38, 49, 44, 0.22)";
+      ctx.lineWidth = 1.6;
+      for (let d = -p.rx; d <= p.rx + p.ry; d += 7) {
+        const x1 = d * 0.65 + p.rx * 0.15;
+        const y1 = p.ry * 0.1;
+        ctx.beginPath();
+        ctx.moveTo(x1, y1 + p.ry);
+        ctx.lineTo(x1 + 26, y1 - 12);
+        ctx.stroke();
+      }
+      // Subtle lower-right core shadow tint
+      ctx.fillStyle = isContact ? "rgba(201, 52, 42, 0.08)" : "rgba(38, 49, 44, 0.07)";
+      ctx.beginPath();
+      ctx.ellipse(p.rx * 0.28, p.ry * 0.34, p.rx * 0.95, p.ry * 0.85, -0.2, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Upper-left specular highlight oval
+      ctx.fillStyle = PAPER;
+      ctx.beginPath();
+      ctx.ellipse(-p.rx * 0.34, -p.ry * 0.36, p.rx * 0.24, p.ry * 0.13, -0.55, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+
+      // Rough double-stroke pencil contour
+      ctx.strokeStyle = isContact ? RED_PENCIL : INK;
+      ctx.lineWidth = isContact ? 3.8 : 3.4;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.rx, p.ry, 0, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.strokeStyle = isContact ? "rgba(201, 52, 42, 0.35)" : "rgba(38, 49, 44, 0.35)";
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.ellipse(1.5, -1.2, p.rx + 1.2, p.ry + 0.8, 0.03, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.restore();
     }),
   }));
 }
 
-/** The blink: four poses of one eye — open, half, closed, half. */
+/** The blink: four expressive hand-drawn character eye pencil-test poses —
+ *  open, half-closed, closed (with brow dip), half-open — on peg-bar paper
+ *  with non-photo blue construction lines. */
 function blinkFrames(): BenchFrame[] {
-  const rys = [10, 6, 2, 6];
-  return rys.map((ry, i) => ({
+  const states: {
+    openness: number; // 1 = open, 0 = closed
+    browDrop: number;
+    cheekLift: number;
+    hold: number;
+    isKey: boolean;
+  }[] = [
+    { openness: 1.0, browDrop: 0, cheekLift: 0, hold: 650, isKey: true },
+    { openness: 0.44, browDrop: 8, cheekLift: 3, hold: 60, isKey: false },
+    { openness: 0.0, browDrop: 18, cheekLift: 7, hold: 110, isKey: true },
+    { openness: 0.6, browDrop: 6, cheekLift: 2, hold: 70, isKey: false },
+  ];
+
+  return states.map((st, i) => ({
     id: `blink-${i}`,
     name: `blink ${i + 1}`,
-    hold: 100,
+    hold: st.hold,
     canvas: paperCanvas(EX_W, EX_H, (ctx, w, h) => {
-      const sx = w / 64;
-      const cx = w / 2;
-      const cy = h * 0.46;
-      const rx = 10 * sx;
-      const ryPx = Math.max(ry, 1.4) * sx;
-      // Pencil rough: stroke-only almond eye, pupil circle, lashes; closed = one line.
+      drawAnimationSheet(ctx, w, h, i + 1, states.length, st.isKey && i === 2);
+
+      const cx = 258;
+      const cy = 236;
+      const rx = 104;
+      const maxRy = 58;
+      const isClosed = st.openness <= 0.02;
+
+      // 1. Subtle non-photo blue animator construction lines (face context)
+      ctx.save();
+      ctx.strokeStyle = BLUE_PENCIL_FAINT;
+      ctx.lineWidth = 1.6;
+      // Eye-line guide
+      ctx.setLineDash([8, 6]);
+      ctx.beginPath();
+      ctx.moveTo(54, cy + 6);
+      ctx.lineTo(w - 54, cy + 6);
+      ctx.stroke();
+      // Face vertical centerline hint on the nose side
+      ctx.beginPath();
+      ctx.moveTo(92, 68);
+      ctx.quadraticCurveTo(84, 224, 96, 392);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      // Soft blue cheek/socket curve
+      ctx.beginPath();
+      ctx.arc(cx - 8, cy + 12, 134, Math.PI * 0.2, Math.PI * 0.85);
+      ctx.stroke();
+      ctx.restore();
+
+      // 2. Light character context: nose bridge, soft hair wisps, delicate cheek hatch
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.strokeStyle = GRAPHITE_LIGHT;
+      ctx.lineWidth = 2.2;
+      // Nose bridge hint on left
+      ctx.beginPath();
+      ctx.moveTo(112, cy - 30);
+      ctx.quadraticCurveTo(96, cy + 48, 114, cy + 114);
+      ctx.stroke();
+      // Subtle hair strand framing the upper-right temple
+      ctx.strokeStyle = "rgba(38, 49, 44, 0.22)";
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(418, 86);
+      ctx.quadraticCurveTo(446, 178, 434, 286);
+      ctx.stroke();
+      ctx.lineWidth = 1.8;
+      ctx.beginPath();
+      ctx.moveTo(398, 92);
+      ctx.quadraticCurveTo(432, 166, 422, 232);
+      ctx.stroke();
+      // Soft cheek blush hatching lines beneath outer eye
+      ctx.strokeStyle = RED_PENCIL_SOFT;
+      ctx.lineWidth = 1.7;
+      for (let k = 0; k < 4; k++) {
+        const bx = cx + 68 + k * 14;
+        const by = cy + 78 - st.cheekLift;
+        ctx.beginPath();
+        ctx.moveTo(bx, by + 12);
+        ctx.lineTo(bx + 7, by - 4);
+        ctx.stroke();
+      }
+      ctx.restore();
+
+      // 3. Expressive hand-drawn eyebrow (follows blink weight!)
+      ctx.save();
       ctx.strokeStyle = INK;
       ctx.lineCap = "round";
-      ctx.lineWidth = Math.max(1.6, 1.1 * sx);
-      if (ry <= 2) {
-        // closed eye: a single curved line
+      ctx.lineJoin = "round";
+      const by0 = cy - 96 + st.browDrop;
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.moveTo(cx - rx - 8, by0 + 16);
+      ctx.quadraticCurveTo(cx - 12, by0 - 26 + st.browDrop * 0.35, cx + rx + 26, by0 + 12);
+      ctx.quadraticCurveTo(cx - 8, by0 - 10 + st.browDrop * 0.35, cx - rx - 8, by0 + 28);
+      ctx.closePath();
+      ctx.fill();
+      // Delicate pencil grain stroke above brow
+      ctx.strokeStyle = GRAPHITE_MID;
+      ctx.lineWidth = 1.5;
+      ctx.beginPath();
+      ctx.moveTo(cx - rx + 6, by0 + 8);
+      ctx.quadraticCurveTo(cx - 10, by0 - 29 + st.browDrop * 0.35, cx + rx + 12, by0 + 2);
+      ctx.stroke();
+      ctx.restore();
+
+      // 4. The eye itself
+      ctx.save();
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      const upperPeakY = cy - maxRy * (st.openness * 1.15 - 0.14);
+      const lowerDipY = cy + 44 - st.cheekLift * 1.4;
+      const innerX = cx - rx;
+      const outerX = cx + rx;
+      const innerY = cy + 12;
+      const outerY = cy + 2 + (isClosed ? 6 : 0);
+
+      if (isClosed) {
+        // Eyelid fold crease gently hovering above the closed lid
+        ctx.strokeStyle = GRAPHITE_MID;
+        ctx.lineWidth = 2;
         ctx.beginPath();
-        ctx.moveTo(cx - rx, cy);
-        ctx.quadraticCurveTo(cx, cy + 4 * sx, cx + rx, cy);
+        ctx.moveTo(innerX + 14, innerY - 22);
+        ctx.quadraticCurveTo(cx + 4, cy + 4, outerX - 18, outerY - 20);
         ctx.stroke();
+
+        // Main closed lash sweep (emphasized with subtle vermilion key-frame accent)
+        ctx.strokeStyle = INK;
+        ctx.lineWidth = 6.2;
+        ctx.beginPath();
+        ctx.moveTo(innerX - 2, innerY - 2);
+        ctx.quadraticCurveTo(cx + 6, cy + 44, outerX + 6, outerY + 2);
+        ctx.stroke();
+
+        // Downward-swept tapered eyelashes
+        const lashes: [number, number, number, number][] = [
+          [cx + 38, cy + 20, cx + 58, cy + 40],
+          [cx + 66, cy + 18, cx + 92, cy + 36],
+          [cx + 88, cy + 13, cx + 120, cy + 26],
+          [cx + 100, cy + 8, cx + 126, cy + 10],
+        ];
+        ctx.lineWidth = 3.2;
+        for (const [x1, y1, x2, y2] of lashes) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+        // Gentle soft squint arc under outer corner
+        ctx.strokeStyle = GRAPHITE_LIGHT;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.moveTo(cx + 46, cy + 48);
+        ctx.quadraticCurveTo(cx + 86, cy + 52, cx + 114, cy + 40);
+        ctx.stroke();
+        // Tiny red animator key mark beside the closed lid
+        ctx.strokeStyle = RED_PENCIL;
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.moveTo(cx, cy - 30);
+        ctx.lineTo(cx, cy - 8);
+        ctx.moveTo(cx - 7, cy - 16);
+        ctx.lineTo(cx, cy - 8);
+        ctx.lineTo(cx + 7, cy - 16);
+        ctx.stroke();
+        ctx.restore();
         return;
       }
+
+      // Open / half-open eye clip region
       ctx.beginPath();
-      ctx.moveTo(cx - rx, cy);
-      ctx.quadraticCurveTo(cx, cy - ry * 2, cx + rx, cy);
-      ctx.stroke();
+      ctx.moveTo(innerX, innerY);
+      ctx.quadraticCurveTo(cx, upperPeakY - 12, outerX, outerY);
+      ctx.quadraticCurveTo(cx + 6, lowerDipY, innerX, innerY);
+      ctx.closePath();
+
+      // Sclera fill (paper white)
+      ctx.fillStyle = PAPER;
+      ctx.fill();
+
+      // Clip interior for iris, pupil, lid shadow & catchlights
+      ctx.save();
+      ctx.clip();
+
+      // Detailed iris
+      const irisCx = cx + 2;
+      const irisCy = cy + 4 + (1 - st.openness) * 6;
+      const irisR = 45;
+
+      // Subtle shaded iris fill
+      const irisGrad = ctx.createRadialGradient(irisCx, irisCy - 6, 8, irisCx, irisCy, irisR);
+      irisGrad.addColorStop(0, "#5c756d");
+      irisGrad.addColorStop(0.65, "#35514a");
+      irisGrad.addColorStop(1, "#26312c");
+      ctx.fillStyle = irisGrad;
       ctx.beginPath();
-      ctx.moveTo(cx - rx, cy);
-      ctx.quadraticCurveTo(cx, cy + ry * 2, cx + rx, cy);
-      ctx.stroke();
-      // small stroke circle pupil
-      ctx.lineWidth = Math.max(1.4, 1 * sx);
-      ctx.beginPath();
-      ctx.arc(cx, cy, 3 * sx, 0, Math.PI * 2);
-      ctx.stroke();
-      // 2-3 short lash strokes at the outer corner
-      ctx.lineWidth = Math.max(1.2, 0.9 * sx);
-      const lashes: [number, number, number, number][] = [
-        [cx + rx * 0.7, cy - ry * 0.9, cx + rx + 5 * sx, cy - ry - 5 * sx],
-        [cx + rx * 0.9, cy - ry * 0.3, cx + rx + 6 * sx, cy - ry * 0.3 - 4 * sx],
-        [cx + rx * 0.4, cy - ry * 1.4, cx + rx * 0.4 + 4 * sx, cy - ry - 6 * sx],
-      ];
-      for (const [x1, y1, x2, y2] of lashes) {
+      ctx.arc(irisCx, irisCy, irisR, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Radiating iris pencil texture spokes
+      ctx.strokeStyle = "rgba(255, 253, 248, 0.24)";
+      ctx.lineWidth = 1.6;
+      for (let a = 0; a < 18; a++) {
+        const ang = (a / 18) * Math.PI * 2;
         ctx.beginPath();
-        ctx.moveTo(x1, y1);
-        ctx.lineTo(x2, y2);
+        ctx.moveTo(irisCx + Math.cos(ang) * 20, irisCy + Math.sin(ang) * 20);
+        ctx.lineTo(irisCx + Math.cos(ang) * (irisR - 4), irisCy + Math.sin(ang) * (irisR - 4));
         ctx.stroke();
       }
+
+      // Deep pupil
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.arc(irisCx, irisCy, 19, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Crisp upper-left & small lower-right catchlights (bring eye to life!)
+      ctx.fillStyle = PAPER;
+      ctx.beginPath();
+      ctx.arc(irisCx - 16, irisCy - 14, 10, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(irisCx + 15, irisCy + 14, 4.5, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Soft cast shadow right beneath upper eyelid
+      ctx.strokeStyle = "rgba(38, 49, 44, 0.22)";
+      ctx.lineWidth = 16;
+      ctx.beginPath();
+      ctx.moveTo(innerX - 8, innerY);
+      ctx.quadraticCurveTo(cx, upperPeakY - 12, outerX + 8, outerY);
+      ctx.stroke();
+
+      ctx.restore(); // end clip
+
+      // Lower eyelid contour
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 2.6;
+      ctx.beginPath();
+      ctx.moveTo(innerX + 2, innerY + 1);
+      ctx.quadraticCurveTo(cx + 6, lowerDipY, outerX - 2, outerY + 1);
+      ctx.stroke();
+
+      // Bold tapered upper eyelid lash line
+      ctx.fillStyle = INK;
+      ctx.beginPath();
+      ctx.moveTo(innerX - 3, innerY + 2);
+      ctx.quadraticCurveTo(cx, upperPeakY - 19, outerX + 8, outerY - 2);
+      ctx.quadraticCurveTo(cx, upperPeakY - 5, innerX + 2, innerY + 5);
+      ctx.closePath();
+      ctx.fill();
+
+      // Delicate upper eyelid crease line
+      ctx.strokeStyle = GRAPHITE_MID;
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(innerX + 12, innerY - 16 - st.openness * 8);
+      ctx.quadraticCurveTo(cx, upperPeakY - 34, outerX - 10, outerY - 18 - st.openness * 6);
+      ctx.stroke();
+
+      // Expressive fanned outer eyelashes (stay lively across open & half-open frames)
+      ctx.strokeStyle = INK;
+      ctx.lineWidth = 3.2;
+      const lashAnchors = [0.64, 0.78, 0.9, 1.0];
+      lashAnchors.forEach((t, idx) => {
+        const lx = innerX + (outerX - innerX) * t;
+        const ly = (1 - t) * (1 - t) * innerY + 2 * (1 - t) * t * (upperPeakY - 14) + t * t * outerY;
+        const len = 18 + idx * 5;
+        const angle = -0.82 + idx * 0.24 + (1 - st.openness) * 0.38;
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + Math.cos(angle) * len, ly + Math.sin(angle) * len);
+        ctx.stroke();
+      });
+
+      ctx.restore();
     }),
   }));
 }
@@ -260,6 +804,7 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
   const holdRef = useRef<HTMLInputElement | null>(null);
   const brushRef = useRef<HTMLInputElement | null>(null);
   const thumbRefs = useRef<Map<string, HTMLCanvasElement>>(new Map());
+  const thumbBtnRefs = useRef<Map<string, HTMLButtonElement>>(new Map());
   const seqRef = useRef(0);
   const dragIndexRef = useRef<number | null>(null);
   const drawingRef = useRef(false);
@@ -291,13 +836,24 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
     }
   }, [frames]);
 
-  // Playback paints only the canvas. The strip tracks the edit selection.
+  // Playback paints the canvas and moves the strip highlight in lockstep
+  // directly via refs so frames animate smoothly with zero extra re-renders.
   useLayoutEffect(() => {
     const cv = canvasRef.current;
     if (!cv || !frames.length) return;
+    const syncHighlight = (activeIndex: number) => {
+      frames.forEach((f, idx) => {
+        const btn = thumbBtnRefs.current.get(f.id);
+        if (!btn) return;
+        const active = idx === activeIndex;
+        btn.classList.toggle("sel", active);
+        btn.setAttribute("aria-pressed", String(active));
+      });
+    };
     const paint = (index: number) => {
       drawLetterbox(cv, frames[index].canvas);
       displayedIndex.current = index;
+      syncHighlight(index);
     };
     const start = Math.min(selected, frames.length - 1);
     paint(start);
@@ -674,6 +1230,10 @@ export default function PencilTestBench({ t }: { t: UiStrings }) {
             {frames.map((f, i) => (
               <button
                 key={f.id}
+                ref={(el) => {
+                  if (el) thumbBtnRefs.current.set(f.id, el);
+                  else thumbBtnRefs.current.delete(f.id);
+                }}
                 type="button"
                 draggable
                 onDragStart={() => {
