@@ -180,12 +180,12 @@ function bounceFrames(): BenchFrame[] {
     hold: number;
     mode: "drop" | "fall" | "impact" | "rebound" | "apex";
   }[] = [
-    { cx: d0.x, cy: d0.y, rx: 46, ry: 46, rot: 0, spin: -0.4, shadowW: 23, shadowA: 0.14, hold: 100, mode: "drop" },
-    { cx: d1.x, cy: d1.y, rx: 39, ry: 53, rot: Math.atan2(d1.vy, d1.vx) - Math.PI / 2, spin: 0.18, shadowW: 32, shadowA: 0.22, hold: 100, mode: "fall" },
-    { cx: d2.x, cy: d2.y, rx: 35, ry: 58, rot: Math.atan2(d2.vy, d2.vx) - Math.PI / 2, spin: 0.78, shadowW: 48, shadowA: 0.35, hold: 100, mode: "fall" },
-    { cx: 260, cy: 347, rx: 66, ry: 31, rot: 0, spin: 1.32, shadowW: 78, shadowA: 0.56, hold: 100, mode: "impact" },
-    { cx: r1.x, cy: r1.y, rx: 37, ry: 54, rot: Math.atan2(r1.vy, r1.vx) + Math.PI / 2, spin: 2.04, shadowW: 34, shadowA: 0.22, hold: 100, mode: "rebound" },
-    { cx: r2.x, cy: r2.y, rx: 44, ry: 44, rot: 0, spin: 2.75, shadowW: 22, shadowA: 0.14, hold: 100, mode: "apex" },
+    { cx: d0.x, cy: d0.y, rx: 46, ry: 46, rot: 0, spin: -0.4, shadowW: 23, shadowA: 0.14, hold: 160, mode: "drop" },
+    { cx: d1.x, cy: d1.y, rx: 39, ry: 53, rot: Math.atan2(d1.vy, d1.vx) - Math.PI / 2, spin: 0.18, shadowW: 32, shadowA: 0.22, hold: 90, mode: "fall" },
+    { cx: d2.x, cy: d2.y, rx: 35, ry: 58, rot: Math.atan2(d2.vy, d2.vx) - Math.PI / 2, spin: 0.78, shadowW: 48, shadowA: 0.35, hold: 60, mode: "fall" },
+    { cx: 260, cy: 347, rx: 66, ry: 31, rot: 0, spin: 1.32, shadowW: 78, shadowA: 0.56, hold: 180, mode: "impact" },
+    { cx: r1.x, cy: r1.y, rx: 37, ry: 54, rot: Math.atan2(r1.vy, r1.vx) + Math.PI / 2, spin: 2.04, shadowW: 34, shadowA: 0.22, hold: 70, mode: "rebound" },
+    { cx: r2.x, cy: r2.y, rx: 44, ry: 44, rot: 0, spin: 2.75, shadowW: 22, shadowA: 0.14, hold: 150, mode: "apex" },
   ];
 
   return poses.map((p, i) => ({
