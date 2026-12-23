@@ -17,20 +17,24 @@ function OnionFigure({ alt, caption }: { alt: string; caption: string }) {
           <g opacity="0.22">
             <circle cx="88" cy="56" r="25" />
             <path d="M63 56 q25 13 50 0" opacity="0.6" />
+            <path d="M76 46 l4 4 M84 44 l2 5" strokeWidth="1.1" opacity="0.5" />
           </g>
           <g opacity="0.38">
             <circle cx="198" cy="94" r="27" />
             <path d="M171 94 q27 14 54 0" opacity="0.6" />
+            <path d="M186 84 l4 4 M194 81 l3 6" strokeWidth="1.1" opacity="0.5" />
           </g>
           <g opacity="0.58">
             <circle cx="312" cy="132" r="28" />
             <path d="M284 132 q28 15 56 0" opacity="0.6" />
+            <path d="M300 122 l4 4 M308 118 l3 6" strokeWidth="1.1" opacity="0.5" />
           </g>
         </g>
         <g fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round">
           <ellipse cx="428" cy="152" rx="31" ry="26" />
           <path d="M397 152 q31 15 62 0" />
           <path d="M412 121 l16 13 16 -13" opacity="0.7" />
+          <path d="M400 140 l6 5 M446 138 l-5 6" strokeWidth="1.3" opacity="0.55" />
         </g>
         <g fontSize="13" fill="var(--text-muted)" fontFamily="var(--font-text)">
           <text x="82" y="26">1</text>

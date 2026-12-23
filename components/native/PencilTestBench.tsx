@@ -81,17 +81,50 @@ function bounceFrames(): BenchFrame[] {
     canvas: paperCanvas(EX_W, EX_H, (ctx, w, h) => {
       const sx = w / 64;
       const sy = h / 56;
+      // Pencil rough: stroke-only ball, thin ground, motion arcs, impact lines.
       ctx.strokeStyle = INK;
-      ctx.lineWidth = Math.max(2, 1.6 * sx);
+      ctx.lineWidth = Math.max(1.6, 1.1 * sx);
+      // thin ground line
       ctx.beginPath();
       ctx.moveTo(6 * sx, 52 * sy);
       ctx.lineTo(58 * sx, 52 * sy);
       ctx.stroke();
-      ctx.fillStyle = INK;
+      const cx = p.x * sx;
+      const cy = p.y * sy;
+      ctx.lineWidth = Math.max(2, 1.5 * sx);
       ctx.beginPath();
-      if (p.rx && p.ry) ctx.ellipse(p.x * sx, p.y * sy, p.rx * sx, p.ry * sy, 0, 0, Math.PI * 2);
-      else ctx.arc(p.x * sx, p.y * sy, (p.r ?? 10) * sx, 0, Math.PI * 2);
-      ctx.fill();
+      if (p.rx && p.ry) ctx.ellipse(cx, cy, p.rx * sx, p.ry * sy, 0, 0, Math.PI * 2);
+      else ctx.arc(cx, cy, (p.r ?? 10) * sx, 0, Math.PI * 2);
+      ctx.stroke();
+      // a couple of short motion arcs above the ball on rising frames (1–2)
+      if (i === 1 || i === 2) {
+        ctx.lineWidth = Math.max(1.2, 0.9 * sx);
+        for (let k = 0; k < 2; k++) {
+          const ay = cy - ((p.r ?? 10) * sx + 8 * sx) - k * 6 * sx;
+          const ax = cx - 9 * sx;
+          ctx.beginPath();
+          ctx.moveTo(ax, ay + 3 * sx);
+          ctx.quadraticCurveTo(ax + 9 * sx, ay - 3 * sx, ax + 18 * sx, ay + 2 * sx);
+          ctx.stroke();
+        }
+      }
+      // contact: 2–3 short impact lines at the sides of the squashed ellipse
+      if (i === 3) {
+        ctx.lineWidth = Math.max(1.4, 1.1 * sx);
+        const rx = (p.rx ?? 13) * sx;
+        const ry = (p.ry ?? 8) * sy;
+        const lines: [number, number, number, number][] = [
+          [cx - rx - 12 * sx, cy + ry * 0.6, cx - rx - 2 * sx, cy + ry * 0.2],
+          [cx + rx + 2 * sx, cy + ry * 0.2, cx + rx + 12 * sx, cy + ry * 0.6],
+          [cx - rx - 10 * sx, cy + ry + 4 * sx, cx - rx - 1 * sx, cy + ry * 0.9],
+        ];
+        for (const [x1, y1, x2, y2] of lines) {
+          ctx.beginPath();
+          ctx.moveTo(x1, y1);
+          ctx.lineTo(x2, y2);
+          ctx.stroke();
+        }
+      }
     }),
   }));
 }
@@ -107,10 +140,46 @@ function blinkFrames(): BenchFrame[] {
       const sx = w / 64;
       const cx = w / 2;
       const cy = h * 0.46;
-      ctx.fillStyle = INK;
+      const rx = 10 * sx;
+      const ryPx = Math.max(ry, 1.4) * sx;
+      // Pencil rough: stroke-only almond eye, pupil circle, lashes; closed = one line.
+      ctx.strokeStyle = INK;
+      ctx.lineCap = "round";
+      ctx.lineWidth = Math.max(1.6, 1.1 * sx);
+      if (ry <= 2) {
+        // closed eye: a single curved line
+        ctx.beginPath();
+        ctx.moveTo(cx - rx, cy);
+        ctx.quadraticCurveTo(cx, cy + 4 * sx, cx + rx, cy);
+        ctx.stroke();
+        return;
+      }
       ctx.beginPath();
-      ctx.ellipse(cx, cy, 10 * sx, Math.max(ry, 1.4) * sx, 0, 0, Math.PI * 2);
-      ctx.fill();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy - ry * 2, cx + rx, cy);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(cx - rx, cy);
+      ctx.quadraticCurveTo(cx, cy + ry * 2, cx + rx, cy);
+      ctx.stroke();
+      // small stroke circle pupil
+      ctx.lineWidth = Math.max(1.4, 1 * sx);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3 * sx, 0, Math.PI * 2);
+      ctx.stroke();
+      // 2-3 short lash strokes at the outer corner
+      ctx.lineWidth = Math.max(1.2, 0.9 * sx);
+      const lashes: [number, number, number, number][] = [
+        [cx + rx * 0.7, cy - ry * 0.9, cx + rx + 5 * sx, cy - ry - 5 * sx],
+        [cx + rx * 0.9, cy - ry * 0.3, cx + rx + 6 * sx, cy - ry * 0.3 - 4 * sx],
+        [cx + rx * 0.4, cy - ry * 1.4, cx + rx * 0.4 + 4 * sx, cy - ry - 6 * sx],
+      ];
+      for (const [x1, y1, x2, y2] of lashes) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
     }),
   }));
 }
