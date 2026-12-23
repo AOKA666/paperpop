@@ -1,0 +1,136 @@
+{
+  "title": "Paperpop Download: What You Get and How (GIF Export)",
+  "description": "Paperpop is a browser tool, not a download. Learn what importing PNG, JPEG or WebP frames, setting holds, and the Download GIF button actually gives you.",
+  "h1": "Paperpop download: what you actually get",
+  "heroText": "Paperpop runs entirely in your browser as a pencil test maker for drawings — there is no program or app to download or install. The only download it produces is your finished looping GIF, and this guide walks you through the whole flow: getting frames in, setting the holds, and checking the file you take away.",
+  "ctas": [
+    {
+      "label": "Open Paperpop in your browser",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-real-flow",
+      "title": "The real flow, step by step",
+      "body": "Because nothing installs, the flow starts the moment you open the page. There is no account to create and no setup screen — the tool sits there waiting for frames. Here is the whole thing, start to finish, so you know what each control is for before you touch it.",
+      "items": [
+        {
+          "title": "Open the tool",
+          "body": "Go to the homepage. Everything happens on that one page: importing, ordering, timing, playback and the download all live in the same place."
+        },
+        {
+          "title": "Pick frames to work with",
+          "body": "If you want to see the mechanics before committing your own drawings, open the Try an example select and choose Bouncing ball or blink. Both load a ready-made sequence you can retime immediately. To use your own work, import 2 to 48 frames as PNG, JPEG or WebP, then drag them into the order you want them to play."
+        },
+        {
+          "title": "Set the holds",
+          "body": "Each frame defaults to a 100 ms hold — how long that drawing stays on screen before the next one appears. Adjust any frame between 20 and 2000 ms with the hold stepper or the slider. The hold is the entire timing model: there are no keyframes or layers to learn, just how long each drawing sits."
+        },
+        {
+          "title": "Play, judge, adjust",
+          "body": "Press play to watch the loop. Watch for poses that flash past, and change only the holds that bother you, then play again. Two or three rounds of this is usually all a short assignment needs."
+        },
+        {
+          "title": "Download",
+          "body": "When the timing reads right, press Download GIF. The finished file preserves your frame order and every hold you set, and adds no watermark. The GIF is generated in your browser — your drawings are never uploaded to a server."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "A worked example: one landing, checked",
+      "body": "Say you have drawn a ball dropping in six frames, and you suspect the contact pose — the squashed frame where the ball meets the ground — vanishes too fast to read. Here is the sequence from import to a file you can hand in, and the checks that tell you it survived."
+    },
+    {
+      "id": "worked-example-steps",
+      "title": "From import to checked output",
+      "body": "Work one change at a time so you can feel what each hold does.",
+      "items": [
+        {
+          "title": "Import and order",
+          "body": "Import your six drawings and drag them into drop order. Play once at the default 100 ms holds. Notice what you notice — usually the contact frame feels like a blink."
+        },
+        {
+          "title": "Change one hold",
+          "body": "Change only the landing frame's hold, from 100 ms to 400 ms, using the stepper. Leave everything else alone. Play it and compare mentally with the version you just watched: the ball should now appear to hit the ground and stay a beat before rising. That difference in weight is the whole point of the tool."
+        },
+        {
+          "title": "Try the alternative",
+          "body": "Set the same landing frame to 250 ms and play again. Now you have watched two timings of the same drawings, which is the comparison you could not make from static pages. Pick the one that reads as the weight you intended — or sketch an extra in-between if neither does."
+        },
+        {
+          "title": "Download and reopen",
+          "body": "Press Download GIF, then reopen the downloaded file in your image viewer and step through it. The landing frame should sit visibly longer than the others, the order should match your strip, and the loop should run seamlessly back to frame one. If all three check out, that file is your deliverable — hand it in as is."
+        }
+      ]
+    },
+    {
+      "id": "timing-choices",
+      "title": "How to choose your holds",
+      "body": "The hold value is a judgment call, but a few rules of thumb keep the choices fast. Whatever you decide, decide it by watching the loop, not by reasoning about numbers in the abstract — the numbers exist so you can reproduce the timing you liked, and so the downloaded GIF carries it.",
+      "items": [
+        {
+          "title": "Default first, then edit what bothers you",
+          "body": "Start from the 100 ms default and play once. Only touch holds for drawings that read wrong. Most sequences need one or two changed holds, not forty adjustments."
+        },
+        {
+          "title": "Weight lives in the extremes",
+          "body": "The top and bottom of an action earn the long holds: the highest point of a jump, the squash of a landing. Fast passes in between can stay near the default or shorter. A hold near the 20 ms floor reads as a smear; a hold near the 2000 ms ceiling reads as a held pose the loop pauses on."
+        },
+        {
+          "title": "One drawing per beat, or split it",
+          "body": "If two drawings form a single beat, set both holds — the hold is per frame. If you meant to slow a whole pass of movement, adjust each frame in the pass rather than one, or the pass will stutter in the middle."
+        }
+      ]
+    },
+    {
+      "id": "fixing-mistakes",
+      "title": "Fixing likely mistakes",
+      "body": "Most trouble in this flow comes from a few small, fixable things. Check these before assuming the tool failed.",
+      "items": [
+        {
+          "title": "Frames out of order",
+          "body": "Import order is not play order — drag frames into sequence before you judge the timing. A wrong order can make good holds look wrong, and you might retime a problem that is really a sequencing problem."
+        },
+        {
+          "title": "Playing looks different from the downloaded GIF",
+          "body": "Trust the downloaded file as the record. The holds are encoded as real GIF delays, but some players round very short holds, so a 20 ms hold may sit longer in certain viewers than it did in the preview. Reopening the file in a second viewer tells you what actually survived."
+        },
+        {
+          "title": "Gradients or smooth shading look banded",
+          "body": "GIF stores at most 256 colors, so soft gradients and smooth pencil shading can shift or band slightly in the export. Line drawings and flat fills are unaffected; if a graded background matters, expect a small color shift and check it in the reopened file."
+        },
+        {
+          "title": "Too many frames",
+          "body": "The import takes 2 to 48 frames. If your sequence runs longer, split it: time the first half, download, then the second. For a short pencil test this is rarely a limit you hit."
+        }
+      ]
+    },
+    {
+      "id": "what-download-is-not",
+      "title": "What 'Paperpop download' is not",
+      "body": "If you searched for software to install, the honest answer is that there is none here. Paperpop is not an installer, and there is no exported project file to reopen later — the browser page itself is the tool, and your finished GIF is the only artifact it produces. There is no account either: you arrive anonymous, do the work, and leave with a file. If you want your timing back later, keep your original drawings and your hold values; reopening the GIF shows what you had. This also means nothing to uninstall — close the tab and the tool is gone, though your downloaded GIF stays wherever your browser saves files."
+    },
+    {
+      "id": "before-you-publish",
+      "title": "Checking the guide against the live tool",
+      "body": "Controls get renamed and limits get tuned, so before relying on any step here, spend one minute on the homepage confirming it still matches: the Try an example select should list Bouncing ball and blink, the export button should read Download GIF, and the import should accept up to 48 frames with holds adjustable between 20 and 2000 ms. The steps in this guide describe tested behavior on the live build — if a control has moved, trust the page and refresh your reading of this guide."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does Paperpop work on my device?",
+      "answer": "It works in any modern browser, on desktop or phone. Photographing paper drawings works too — snap each drawing, import the images as frames, and set the timing as usual."
+    },
+    {
+      "question": "Do my drawings get uploaded anywhere?",
+      "answer": "No. The GIF is generated in your browser and your drawings are never uploaded to a server — nothing leaves your machine between import and download."
+    },
+    {
+      "question": "Does it cost anything or require an account?",
+      "answer": "No. Using Paperpop costs nothing and needs no account — you can import, retime and download anonymously, as many times as you like."
+    }
+  ]
+}

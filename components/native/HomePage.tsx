@@ -10,37 +10,121 @@ import PencilTestBench from "./PencilTestBench";
 function OnionFigure({ alt, caption }: { alt: string; caption: string }) {
   return (
     <figure className="pp-figure">
-      <svg viewBox="0 0 560 220" role="img" aria-label={alt}>
-        <rect x="1" y="1" width="558" height="218" rx="10" fill="#fffdf8" stroke="var(--line)" />
-        <line x1="28" y1="180" x2="532" y2="180" stroke="var(--line)" strokeWidth="2" />
-        <g fill="none" stroke="var(--text)" strokeWidth="2.5" strokeLinecap="round">
-          <g opacity="0.22">
-            <circle cx="88" cy="56" r="25" />
-            <path d="M63 56 q25 13 50 0" opacity="0.6" />
-            <path d="M76 46 l4 4 M84 44 l2 5" strokeWidth="1.1" opacity="0.5" />
+      <svg viewBox="0 0 640 272" role="img" aria-label={alt}>
+        <defs>
+          <clipPath id="pp-ball-1">
+            <circle cx="96" cy="86" r="28" />
+          </clipPath>
+          <clipPath id="pp-ball-2">
+            <ellipse cx="212" cy="100" rx="25" ry="31" transform="rotate(-24 212 100)" />
+          </clipPath>
+          <clipPath id="pp-ball-3">
+            <ellipse cx="338" cy="136" rx="23" ry="34" transform="rotate(-20 338 136)" />
+          </clipPath>
+          <clipPath id="pp-ball-4">
+            <ellipse cx="484" cy="204" rx="44" ry="22" />
+          </clipPath>
+        </defs>
+
+        {/* Warm animation sheet */}
+        <rect x="1" y="1" width="638" height="270" rx="12" fill="#fffdf8" stroke="var(--line)" />
+        <rect x="12" y="12" width="616" height="248" rx="6" fill="none" stroke="rgba(120,118,108,0.18)" />
+
+        {/* Classic ACME 3-hole peg bar */}
+        <g fill="#f1efe7" stroke="rgba(53,81,74,0.34)" strokeWidth="1.2">
+          <circle cx="320" cy="24" r="5" />
+          <rect x="242" y="20" width="24" height="8" rx="4" />
+          <rect x="374" y="20" width="24" height="8" rx="4" />
+        </g>
+
+        {/* Ground plane & subtle cross-hatching */}
+        <line x1="36" y1="226" x2="604" y2="226" stroke="var(--text)" strokeWidth="2.4" strokeLinecap="round" />
+        <g stroke="rgba(38,49,44,0.15)" strokeWidth="1.2" strokeLinecap="round">
+          <path d="M52 227 l-7 10 M76 227 l-7 10 M100 227 l-7 10 M124 227 l-7 10 M148 227 l-7 10 M172 227 l-7 10 M196 227 l-7 10 M220 227 l-7 10 M244 227 l-7 10 M268 227 l-7 10 M292 227 l-7 10 M316 227 l-7 10 M340 227 l-7 10 M364 227 l-7 10 M388 227 l-7 10 M412 227 l-7 10 M436 227 l-7 10 M460 227 l-7 10 M484 227 l-7 10 M508 227 l-7 10 M532 227 l-7 10 M556 227 l-7 10 M580 227 l-7 10" />
+        </g>
+
+        {/* Non-photo blue parabolic motion arc passing cleanly through every pose */}
+        <path
+          d="M 96 86 Q 290 86 484 204"
+          fill="none"
+          stroke="rgba(74,118,164,0.48)"
+          strokeWidth="2.1"
+          strokeDasharray="6 6"
+        />
+        <g fill="#fffdf8" stroke="rgba(74,118,164,0.65)" strokeWidth="1.6">
+          <circle cx="96" cy="86" r="3.5" />
+          <circle cx="212" cy="100" r="3.5" />
+          <circle cx="338" cy="136" r="3.5" />
+        </g>
+
+        {/* Ground shadows */}
+        <ellipse cx="96" cy="228" rx="14" ry="3.2" fill="rgba(38,49,44,0.1)" />
+        <ellipse cx="212" cy="228" rx="18" ry="3.5" fill="rgba(38,49,44,0.16)" />
+        <ellipse cx="338" cy="228" rx="26" ry="4" fill="rgba(38,49,44,0.26)" />
+        <ellipse cx="484" cy="228" rx="48" ry="5" fill="rgba(38,49,44,0.34)" />
+
+        {/* Frame 1: ghosted pale slate-blue */}
+        <g opacity="0.32">
+          <circle cx="96" cy="86" r="28" fill="#faf8f2" />
+          <g clipPath="url(#pp-ball-1)">
+            <path d="M62 80 Q96 94 130 80 L130 96 Q96 110 62 96 Z" fill="rgba(74,118,164,0.34)" />
+            <path d="M62 80 Q96 94 130 80 M62 96 Q96 110 130 96" fill="none" stroke="#4a76a4" strokeWidth="1.8" />
           </g>
-          <g opacity="0.38">
-            <circle cx="198" cy="94" r="27" />
-            <path d="M171 94 q27 14 54 0" opacity="0.6" />
-            <path d="M186 84 l4 4 M194 81 l3 6" strokeWidth="1.1" opacity="0.5" />
+          <circle cx="96" cy="86" r="28" fill="none" stroke="#4a76a4" strokeWidth="2.4" />
+        </g>
+
+        {/* Frame 2: ghosted soft graphite, starting to stretch */}
+        <g opacity="0.5">
+          <g transform="rotate(-24 212 100)">
+            <ellipse cx="212" cy="100" rx="25" ry="31" fill="#faf8f2" />
           </g>
-          <g opacity="0.58">
-            <circle cx="312" cy="132" r="28" />
-            <path d="M284 132 q28 15 56 0" opacity="0.6" />
-            <path d="M300 122 l4 4 M308 118 l3 6" strokeWidth="1.1" opacity="0.5" />
+          <g clipPath="url(#pp-ball-2)">
+            <path d="M180 94 Q212 108 244 92 L244 108 Q212 124 180 110 Z" fill="rgba(53,81,74,0.22)" />
+            <path d="M180 94 Q212 108 244 92 M180 110 Q212 124 244 108" fill="none" stroke="var(--text)" strokeWidth="1.8" />
+          </g>
+          <ellipse cx="212" cy="100" rx="25" ry="31" transform="rotate(-24 212 100)" fill="none" stroke="var(--text)" strokeWidth="2.4" />
+          <path d="M188 70 l-12 -10 M200 65 l-10 -14" stroke="var(--text)" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+
+        {/* Frame 3: darker graphite, fast stretched fall */}
+        <g opacity="0.76">
+          <g transform="rotate(-20 338 136)">
+            <ellipse cx="338" cy="136" rx="23" ry="34" fill="#faf8f2" />
+          </g>
+          <g clipPath="url(#pp-ball-3)">
+            <path d="M306 128 Q338 144 370 126 L370 144 Q338 160 306 144 Z" fill="rgba(53,81,74,0.24)" />
+            <path d="M306 128 Q338 144 370 126 M306 144 Q338 160 370 144" fill="none" stroke="var(--text)" strokeWidth="1.9" />
+          </g>
+          <ellipse cx="338" cy="136" rx="23" ry="34" transform="rotate(-20 338 136)" fill="none" stroke="var(--text)" strokeWidth="2.5" />
+          <path d="M312 102 l-14 -14 M325 96 l-10 -18 M338 98 l-7 -12" stroke="var(--text)" strokeWidth="1.7" strokeLinecap="round" />
+        </g>
+
+        {/* Frame 4: contact squash in solid vermilion red pencil */}
+        <g>
+          <ellipse cx="484" cy="204" rx="44" ry="22" fill="#fff7f5" />
+          <g clipPath="url(#pp-ball-4)">
+            <path d="M436 198 Q484 214 532 198 L532 214 Q484 230 436 214 Z" fill="rgba(201,52,42,0.2)" />
+            <path d="M436 198 Q484 214 532 198 M436 214 Q484 230 532 214" fill="none" stroke="var(--accent)" strokeWidth="2.2" />
+            <ellipse cx="468" cy="193" rx="10" ry="4.5" transform="rotate(-18 468 193)" fill="#fffdf8" opacity="0.9" />
+          </g>
+          <ellipse cx="484" cy="204" rx="44" ry="22" fill="none" stroke="var(--accent)" strokeWidth="3.2" />
+          {/* Impact bursts & dust puffs */}
+          <g stroke="var(--accent)" strokeWidth="2.2" strokeLinecap="round">
+            <path d="M430 212 l-14 -4 M434 196 l-11 -7 M538 212 l14 -4 M534 196 l11 -7" />
+            <path d="M484 156 v18 M478 168 l6 6 6 -6" fill="none" />
+          </g>
+          <g stroke="rgba(38,49,44,0.45)" strokeWidth="1.6" fill="none" strokeLinecap="round">
+            <path d="M428 224 q-6 -10 -14 -4" />
+            <path d="M540 224 q6 -10 14 -4" />
           </g>
         </g>
-        <g fill="none" stroke="var(--accent)" strokeWidth="3" strokeLinecap="round">
-          <ellipse cx="428" cy="152" rx="31" ry="26" />
-          <path d="M397 152 q31 15 62 0" />
-          <path d="M412 121 l16 13 16 -13" opacity="0.7" />
-          <path d="M400 140 l6 5 M446 138 l-5 6" strokeWidth="1.3" opacity="0.55" />
-        </g>
-        <g fontSize="13" fill="var(--text-muted)" fontFamily="var(--font-text)">
-          <text x="82" y="26">1</text>
-          <text x="192" y="26">2</text>
-          <text x="306" y="26">3</text>
-          <text x="422" y="26">4 — contact</text>
+
+        {/* Frame labels (minimum legible size, original wording preserved) */}
+        <g fontSize="16" fontWeight="600" fill="var(--text-muted)" fontFamily="var(--font-display)">
+          <text x="96" y="46" textAnchor="middle">1</text>
+          <text x="212" y="54" textAnchor="middle">2</text>
+          <text x="338" y="74" textAnchor="middle">3</text>
+          <text x="484" y="142" textAnchor="middle" fill="var(--accent)">4 — contact</text>
         </g>
       </svg>
       <figcaption>{caption}</figcaption>
@@ -103,6 +187,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <Faq items={content.faq} />
           </Section>
         ) : null}
+        <p className="pp-updated">
+          Searched for a &ldquo;Paperpop download&rdquo;? There is nothing to install —{" "}
+          <a href="/guides/paperpop-download/">read what you actually get and how the GIF export works</a>.
+        </p>
         <Closing
           id={closing.id}
           title={closing.title}
