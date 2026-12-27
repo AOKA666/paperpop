@@ -17,6 +17,7 @@ _(none yet)_
 _(none yet)_
 
 ## Open issues
+- 2026-12-27 · 生产 Worker paperpop 缺 DB 绑定导致 /api/_site/events 写不进 shipsite_events；wrangler.toml 已声明 [env.production] DB→paperpop-prod(64da52d1-1fde-4b78-9d63-056a7a225131)，绑定随业主批准的下次生产部署生效，部署后需核验 settings 里出现 DB 且有真实 page_view 落库。 — why: 2026-12-19 修复：preview/dev 已验证 204 且恰好落一行；生产 Worker settings 仅有 ASSETS/NEXT_PUBLIC_SITE_URL/SHIPSITE_ENVIRONMENT，prod 库已有表结构（181 条旧事件），非缺库非 schema 缺陷。 (from run_00d1983b-2e9)
 - 2026-12-19 · 可读文字最小字号按 14px 设计（render 测量会把 13px 正文判 design-tell）；render_draft 的 h1 必须携带主关键词 "paperpop"，逐字用批准标题。 — why: 首页首屏 render 实测三处阻断中的两处。 (from run_38cf5ad7-243-design)
 
 ## Lessons
