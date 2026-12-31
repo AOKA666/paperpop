@@ -153,12 +153,27 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-19"
+    },
+    {
+      "path": "/guides/paperpop-download/",
+      "contentKey": "guides-paperpop-download",
+      "role": "guide",
+      "title": "Paperpop Download: What You Get and How (GIF Export)",
+      "description": "Paperpop is a browser tool, not a download. Learn what importing PNG, JPEG or WebP frames, setting holds, and the Download GIF button actually gives you.",
+      "index": true,
+      "navLabel": "Paperpop download guide",
+      "lastModified": "2026-12-23",
+      "canonical": "/guides/paperpop-download/"
     }
   ],
   "nav": [
     {
       "label": "Pencil test",
       "href": "/"
+    },
+    {
+      "label": "Paperpop download guide",
+      "href": "/guides/paperpop-download/"
     }
   ],
   "navGroups": [],

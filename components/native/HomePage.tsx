@@ -187,6 +187,10 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             <Faq items={content.faq} />
           </Section>
         ) : null}
+        <p className="pp-updated">
+          Searched for a &ldquo;Paperpop download&rdquo;? There is nothing to install —{" "}
+          <a href="/guides/paperpop-download/">read what you actually get and how the GIF export works</a>.
+        </p>
         <Closing
           id={closing.id}
           title={closing.title}

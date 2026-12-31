@@ -212,6 +212,16 @@ async function handleEvents(request, env) {
   }
   const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
   if (!env.DB || !name) return new Response(null, { status: 204 });
+  // Server-only funnel events are written by the Worker's own code
+  // (checkout route, verified payment webhook), never by a browser: refuse
+  // them here so a page-claimed payment is never stored (owner-accounts).
+  if (
+    /^(checkout_started|checkout_completed|checkout_expired|payment_failed|purchase|refund|paid_task)$/.test(
+      name,
+    )
+  ) {
+    return new Response(null, { status: 400 });
+  }
   const pathStr = typeof body?.path === "string" ? body.path.slice(0, 256) : "";
   const rawProps =
     body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
