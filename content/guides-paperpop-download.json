@@ -2,7 +2,7 @@
   "title": "Paperpop Download: What You Get and How (GIF Export)",
   "description": "Paperpop is a browser tool, not a download. Learn what importing PNG, JPEG or WebP frames, setting holds, and the Download GIF button actually gives you.",
   "h1": "Paperpop download: what you actually get",
-  "heroText": "Paperpop runs entirely in your browser as a pencil test maker for drawings — there is no program or app to download or install. The only download it produces is your finished looping GIF, and this guide walks you through the whole flow: getting frames in, setting the holds, and checking the file you take away.",
+  "heroText": "Paperpop runs entirely in your browser as a pencil test maker for drawings — there is no program or app to download or install. The only Paperpop download it produces is your finished looping GIF, and this guide walks you through the whole flow: getting frames in, setting the holds, and checking the file you take away.",
   "ctas": [
     {
       "label": "Open Paperpop in your browser",
@@ -14,34 +14,34 @@
     {
       "id": "the-real-flow",
       "title": "The real flow, step by step",
-      "body": "Because nothing installs, the flow starts the moment you open the page. There is no account to create and no setup screen — the tool sits there waiting for frames. Here is the whole thing, start to finish, so you know what each control is for before you touch it.",
+      "body": "Because nothing installs, the Paperpop download flow starts the moment you open the page. There is no account to create and no setup screen — the tool sits there waiting for frames. Here is the whole thing, start to finish, so you know what each control is for before you touch it.",
       "items": [
         {
           "title": "Open the tool",
-          "body": "Go to the homepage. Everything happens on that one page: importing, ordering, timing, playback and the download all live in the same place."
+          "body": "Go to the homepage. Everything happens on that one page: importing, ordering, timing, playback and the download all live in the same place. No installer, no wizard, no license key — the Paperpop download you searched for is really this page plus one export button."
         },
         {
           "title": "Pick frames to work with",
-          "body": "If you want to see the mechanics before committing your own drawings, open the Try an example select and choose Bouncing ball or blink. Both load a ready-made sequence you can retime immediately. To use your own work, import 2 to 48 frames as PNG, JPEG or WebP, then drag them into the order you want them to play."
+          "body": "If you want to see the mechanics before committing your own drawings, open the Try an example select and choose Bouncing ball or blink. Both load a ready-made sequence you can retime immediately. To use your own work, import 2 to 48 frames as PNG, JPEG or WebP, then drag them into the order you want them to play. Everything you import feeds the same Paperpop download, so photographed pages and PNG files can share one loop."
         },
         {
           "title": "Set the holds",
-          "body": "Each frame defaults to a 100 ms hold — how long that drawing stays on screen before the next one appears. Adjust any frame between 20 and 2000 ms with the hold stepper or the slider. The hold is the entire timing model: there are no keyframes or layers to learn, just how long each drawing sits."
+          "body": "Each frame defaults to a 100 ms hold — how long that drawing stays on screen before the next one appears. Adjust any frame between 20 and 2000 ms with the hold stepper or the slider. The hold is the entire timing model: there are no keyframes or layers to learn, just how long each drawing sits. Whichever values you settle on are exactly what the Paperpop download encodes for each frame."
         },
         {
           "title": "Play, judge, adjust",
-          "body": "Press play to watch the loop. Watch for poses that flash past, and change only the holds that bother you, then play again. Two or three rounds of this is usually all a short assignment needs."
+          "body": "Press play to watch the loop. Watch for poses that flash past, and change only the holds that bother you, then play again. Two or three rounds of this is usually all a short assignment needs. Judge on the preview, because the preview and the Paperpop download carry identical timing."
         },
         {
           "title": "Download",
-          "body": "When the timing reads right, press Download GIF. The finished file preserves your frame order and every hold you set, and adds no watermark. The GIF is generated in your browser — your drawings are never uploaded to a server."
+          "body": "When the timing reads right, press Download GIF. The finished file preserves your frame order and every hold you set, and adds no watermark. The GIF is generated in your browser — your drawings are never uploaded to a server. One press and the Paperpop download is complete: the file lands in your downloads folder and nothing else is asked."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "A worked example: one landing, checked",
-      "body": "Say you have drawn a ball dropping in six frames, and you suspect the contact pose — the squashed frame where the ball meets the ground — vanishes too fast to read. Here is the sequence from import to a file you can hand in, and the checks that tell you it survived."
+      "body": "Say you have drawn a ball dropping in six frames, and you suspect the contact pose — the squashed frame where the ball meets the ground — vanishes too fast to read. Here is the sequence from import to a checked Paperpop download you can hand in, and the checks that tell you the timing survived."
     },
     {
       "id": "worked-example-steps",
@@ -50,79 +50,269 @@
       "items": [
         {
           "title": "Import and order",
-          "body": "Import your six drawings and drag them into drop order. Play once at the default 100 ms holds. Notice what you notice — usually the contact frame feels like a blink."
+          "body": "Import your six drawings and drag them into drop order. Play once at the default 100 ms holds. Notice what you notice — usually the contact frame feels like a blink. Treat this first pass as the draft of your Paperpop download: every later comparison is against it."
         },
         {
           "title": "Change one hold",
-          "body": "Change only the landing frame's hold, from 100 ms to 400 ms, using the stepper. Leave everything else alone. Play it and compare mentally with the version you just watched: the ball should now appear to hit the ground and stay a beat before rising. That difference in weight is the whole point of the tool."
+          "body": "Change only the landing frame's hold, from 100 ms to 400 ms, using the stepper. Leave everything else alone. Play it and compare mentally with the version you just watched: the ball should now appear to hit the ground and stay a beat before rising. That difference in weight is the whole point of the tool. It is also where the Paperpop download model shows its strength: one number changed, everything else untouched."
         },
         {
           "title": "Try the alternative",
-          "body": "Set the same landing frame to 250 ms and play again. Now you have watched two timings of the same drawings, which is the comparison you could not make from static pages. Pick the one that reads as the weight you intended — or sketch an extra in-between if neither does."
+          "body": "Set the same landing frame to 250 ms and play again. Now you have watched two timings of the same drawings, which is the comparison you could not make from static pages. Pick the one that reads as the weight you intended — or sketch an extra in-between if neither does. With two timings in hand, choose before you make the final Paperpop download."
         },
         {
           "title": "Download and reopen",
-          "body": "Press Download GIF, then reopen the downloaded file in your image viewer and step through it. The landing frame should sit visibly longer than the others, the order should match your strip, and the loop should run seamlessly back to frame one. If all three check out, that file is your deliverable — hand it in as is."
+          "body": "Press Download GIF, then reopen the downloaded file in your image viewer and step through it. The landing frame should sit visibly longer than the others, the order should match your strip, and the loop should run seamlessly back to frame one. If all three check out, that file is your deliverable — hand it in as is. Reopening the file is what turns a button press into a verified Paperpop download."
         }
       ]
     },
     {
       "id": "timing-choices",
       "title": "How to choose your holds",
-      "body": "The hold value is a judgment call, but a few rules of thumb keep the choices fast. Whatever you decide, decide it by watching the loop, not by reasoning about numbers in the abstract — the numbers exist so you can reproduce the timing you liked, and so the downloaded GIF carries it.",
+      "body": "The hold value is a judgment call, but a few rules of thumb keep the choices fast, and whatever you decide is written straight into the Paperpop download when you export. Decide by watching the loop, not by reasoning about numbers in the abstract — the numbers exist so you can reproduce the timing you liked, and so the file carries it.",
       "items": [
         {
           "title": "Default first, then edit what bothers you",
-          "body": "Start from the 100 ms default and play once. Only touch holds for drawings that read wrong. Most sequences need one or two changed holds, not forty adjustments."
+          "body": "Start from the 100 ms default and play once. Only touch holds for drawings that read wrong. Most sequences need one or two changed holds, not forty adjustments. The default is enough for most frames in most Paperpop download exports."
         },
         {
           "title": "Weight lives in the extremes",
-          "body": "The top and bottom of an action earn the long holds: the highest point of a jump, the squash of a landing. Fast passes in between can stay near the default or shorter. A hold near the 20 ms floor reads as a smear; a hold near the 2000 ms ceiling reads as a held pose the loop pauses on."
+          "body": "The top and bottom of an action earn the long holds: the highest point of a jump, the squash of a landing. Fast passes in between can stay near the default or shorter. A hold near the 20 ms floor reads as a smear; a hold near the 2000 ms ceiling reads as a held pose the loop pauses on. Those extreme holds are what give a Paperpop download its sense of weight."
         },
         {
           "title": "One drawing per beat, or split it",
-          "body": "If two drawings form a single beat, set both holds — the hold is per frame. If you meant to slow a whole pass of movement, adjust each frame in the pass rather than one, or the pass will stutter in the middle."
+          "body": "If two drawings form a single beat, set both holds — the hold is per frame. If you meant to slow a whole pass of movement, adjust each frame in the pass rather than one, or the pass will stutter in the middle. A beat you want slower can therefore mean several edits before the next Paperpop download."
         }
       ]
     },
     {
       "id": "fixing-mistakes",
       "title": "Fixing likely mistakes",
-      "body": "Most trouble in this flow comes from a few small, fixable things. Check these before assuming the tool failed.",
+      "body": "Most trouble between import and Paperpop download comes from a few small, fixable things. Check these before assuming the tool failed.",
       "items": [
         {
           "title": "Frames out of order",
-          "body": "Import order is not play order — drag frames into sequence before you judge the timing. A wrong order can make good holds look wrong, and you might retime a problem that is really a sequencing problem."
+          "body": "Import order is not play order — drag frames into sequence before you judge the timing. A wrong order can make good holds look wrong, and you might retime a problem that is really a sequencing problem. Fix the order first and the next Paperpop download will be judging your timing, not your sequencing."
         },
         {
           "title": "Playing looks different from the downloaded GIF",
-          "body": "Trust the downloaded file as the record. The holds are encoded as real GIF delays, but some players round very short holds, so a 20 ms hold may sit longer in certain viewers than it did in the preview. Reopening the file in a second viewer tells you what actually survived."
+          "body": "Trust the downloaded file as the record. The holds are encoded as real GIF delays, but some players round very short holds, so a 20 ms hold may sit longer in certain viewers than it did in the preview. Reopening the file in a second viewer tells you what actually survived. A second viewer is the honest judge of what the Paperpop download really carries."
         },
         {
           "title": "Gradients or smooth shading look banded",
-          "body": "GIF stores at most 256 colors, so soft gradients and smooth pencil shading can shift or band slightly in the export. Line drawings and flat fills are unaffected; if a graded background matters, expect a small color shift and check it in the reopened file."
+          "body": "GIF stores at most 256 colors, so soft gradients and smooth pencil shading can shift or band slightly in the export. Line drawings and flat fills are unaffected; if a graded background matters, expect a small color shift and check it in the reopened file. Flat line work is the Paperpop download's best case; graded tone is the one that needs the check."
         },
         {
           "title": "Too many frames",
-          "body": "The import takes 2 to 48 frames. If your sequence runs longer, split it: time the first half, download, then the second. For a short pencil test this is rarely a limit you hit."
+          "body": "The import takes 2 to 48 frames. If your sequence runs longer, split it: time the first half, download, then the second. For a short pencil test this is rarely a limit you hit. Two exports, each a valid Paperpop download, beat one overstuffed file."
         }
       ]
     },
     {
       "id": "what-download-is-not",
       "title": "What 'Paperpop download' is not",
-      "body": "If you searched for software to install, the honest answer is that there is none here. Paperpop is not an installer, and there is no exported project file to reopen later — the browser page itself is the tool, and your finished GIF is the only artifact it produces. There is no account either: you arrive anonymous, do the work, and leave with a file. If you want your timing back later, keep your original drawings and your hold values; reopening the GIF shows what you had. This also means nothing to uninstall — close the tab and the tool is gone, though your downloaded GIF stays wherever your browser saves files."
+      "body": "If you searched for software to install, the honest answer is that there is none here. Paperpop is not an installer, and there is no exported project file to reopen later — the browser page itself is the tool, and your finished GIF is the only artifact it produces. There is no account either: you arrive anonymous, do the work, and leave with a file. If you want your timing back later, keep your original drawings and your hold values; reopening the GIF shows what you had. This also means nothing to uninstall — close the tab and the tool is gone, though your downloaded GIF stays wherever your browser saves files. So the phrase names a file you make, and each Paperpop download exists only because you pressed the button."
+    },
+    {
+      "id": "what-the-file-contains",
+      "title": "What the exported file actually contains",
+      "body": "The file the Download GIF button hands you is an ordinary GIF, the same format messaging apps, image viewers and browsers have shown since CompuServe introduced it in 1987. That choice is deliberate: because the format is everywhere, the file you take away plays on practically any device with no player to install, which is exactly what a pencil test needs — something a teammate or a teacher can open by double-clicking. Inside the file, your sequence is stored as the frames you imported, in the order you dragged them, and the hold you gave each drawing is written as that frame's delay, so the timing you judged on the page is the timing the file carries. The export loops, so anyone who opens it sees the action repeat the way your loop previewed. Nothing is watermarked and nothing else is added; the pixels are your drawings. In short, the Paperpop download hands you a standard GIF with your timing baked in.",
+      "items": [
+        {
+          "title": "Color: what survives the format",
+          "body": "GIF stores each frame with a palette of at most 256 colors, chosen from that frame's pixels. Crisp black line work on paper-white, the typical pencil test, converts cleanly. Soft gradients, colored pencil shading or photographic backgrounds can band slightly, because the format has to approximate a continuous tone with a fixed set of colors. If your drawings use graded tone, check the reopened file rather than trusting the preview alone. Crisp line work converts cleanly, which is why most Paperpop download exports look exactly like the drawings."
+        },
+        {
+          "title": "Size: what makes the file big",
+          "body": "File size grows with the number of frames and how much of each frame changes. A line drawing that moves little between frames compresses well, because unchanged areas carry almost no data. Forty-eight full-page photographs of dense shading compress far worse than twelve sparse line drawings. If a file comes out heavier than you want, the first thing to try is fewer frames or simpler drawings, not lower holds. A sparse Paperpop download can come out tiny; a dense one grows quickly."
+        },
+        {
+          "title": "What is not in the file",
+          "body": "The GIF is a finished picture sequence, not a project. It carries no per-frame editing data, no separate layers and no way to pull one drawing back out at full quality. That is why the advice elsewhere in this guide is to keep your original drawings and note your hold values if you expect to retime later: the file proves what you had, but your drawings are what you would import again. That is why a Paperpop download is an output to share, never an archive to reopen."
+        }
+      ]
+    },
+    {
+      "id": "holds-in-animation-terms",
+      "title": "Holds in animation terms",
+      "body": "If you have read about traditional animation you have met the same idea under another name. Animators shooting on film spoke of exposures — how many frames of film each drawing was photographed for — and of shooting on twos or threes, meaning each drawing held for two or three frames of film. At the near-universal 24 frames per second, one film frame is roughly 42 ms, so a drawing on twos sits about 83 ms and one on threes about 125 ms (approximate conversions; the classic figures come from film practice). The 100 ms default in this tool lands right in that territory, which is why it reads as conventional animation timing for most sequences, and why most drawings genuinely do not need their hold touched. The default hold is also why a typical Paperpop download already feels like film timing.",
+      "items": [
+        {
+          "title": "Translating an exposure sheet",
+          "body": "If you planned your shot on paper as a timing chart, translating it is direct arithmetic: a drawing shot for one exposure becomes a hold near 40 ms, two exposures near 83 ms, three near 125 ms. Set each drawing's hold with the stepper to match your chart, play once, and the loop should feel like the shot you planned. Small differences are normal — film projectors and browsers do not time identically, so trust your eyes on the loop over the arithmetic. Set the holds to your chart and the Paperpop download reproduces it frame for frame."
+        },
+        {
+          "title": "Why there is no fps setting",
+          "body": "You may notice the tool offers no frames-per-second control, and that is not a missing feature. A global fps setting would move every drawing together, but the hold is per frame, which is strictly more capable: you can hold the contact pose for 400 ms while its neighbors stay at the default, something a single fps number cannot express. Any constant timing is just the special case where every frame has the same hold. Because the Paperpop download carries each frame's own delay, no global fps control is needed."
+        }
+      ]
+    },
+    {
+      "id": "photographed-drawings",
+      "title": "Working from photographed pages",
+      "body": "Many people's frames start as ink on paper, photographed with a phone. That works well, with a little care at the shooting stage, because the import accepts JPEG and PNG alike and treats each image as one frame. The single biggest win is consistency: shoot all pages from the same distance and the same angle, so the drawings appear to stay in place instead of drifting as the loop plays. Careful shooting is what makes a photographed Paperpop download look steady.",
+      "items": [
+        {
+          "title": "Set up once, shoot many",
+          "body": "Put the page on a flat surface in even light, prop the phone directly above it, and shoot every drawing without moving the phone between shots. Even light avoids a shadow falling differently on each page, which reads as flicker in the finished loop. If a window is the light source, close to the same time of day for all shots, or the brightness will step between frames."
+        },
+        {
+          "title": "Crop before or after import",
+          "body": "The GIF's canvas is as large as its largest frame, so a stack of photos with differing margins shows jitter. Cropping each photo to the same rectangle, in your phone's editor before import, makes the loop steady. Alternatively, shoot with a consistent margin by hand — same corner distance every time — and skip the cropping pass. A uniform crop is the cheapest route to a steady Paperpop download."
+        },
+        {
+          "title": "How many pages fit",
+          "body": "A photographed sequence uses the same 2 to 48 frame limit as any other import. A typical flip-book assignment of fifteen to thirty drawings fits comfortably. Beyond that, split the shot into two exports as described in the fixing-mistakes section above. That many photographed pages make a comfortable Paperpop download in one file."
+        }
+      ]
+    },
+    {
+      "id": "vocabulary",
+      "title": "A short vocabulary for the controls",
+      "body": "Most of this tool's interface uses words animators already use, but if you are arriving from a search and have never animated before, these are the five terms worth knowing. Each maps to exactly one thing on the page, and knowing the word means the rest of this guide reads faster. Every one of the five shapes the same Paperpop download.",
+      "items": [
+        {
+          "title": "Frame",
+          "body": "One of your drawings, as imported. A PNG, JPEG, WebP or photographed page becomes one frame. The strip along the tool shows every frame in play order, and you can drag them to re-order."
+        },
+        {
+          "title": "Hold",
+          "body": "How long a drawing stays on screen before the next replaces it, in milliseconds. It is the only timing control, and each frame has its own. The default is 100 ms; the range runs 20 to 2000 ms."
+        },
+        {
+          "title": "Loop",
+          "body": "The playback repeating from the last frame back to the first. Both the preview and the exported GIF loop, so what you rehearse is what your viewer sees. A Paperpop download always loops: the last frame hands straight back to the first."
+        },
+        {
+          "title": "In-between",
+          "body": "A drawing that carries the action between two poses you care about. In-betweens usually keep short holds near the default; the poses they connect earn the long ones."
+        },
+        {
+          "title": "Contact pose",
+          "body": "The frame where the moving thing meets what it hits — foot on ground, ball on floor. Contact poses read best with a longer hold, because that instant is the one your viewer's eye needs time to register."
+        }
+      ]
+    },
+    {
+      "id": "sharing-the-result",
+      "title": "Getting the loop where it needs to go",
+      "body": "The finished file ends up in your downloads folder under a name derived from the page, so it will not collide with yesterday's export. From there it behaves like any picture: attach the file to a message, drop it into a chat, upload it to a course portal or embed it in a blog post. Because it is a GIF, the receiving end needs nothing special — no link to this site, no app, no account. The person you send it to simply sees the animation playing. Nothing marks the file as a Paperpop download, and nothing links it back to this site.",
+      "items": [
+        {
+          "title": "Keeping versions straight",
+          "body": "If you expect to export the same sequence several times — a rough pass, then a retimed pass — rename each file as you go (for example, bounce-rough and bounce-retimed), because the export always writes the same filename for the same page and would overwrite quietly. Pair the filenames with your hold notes and you can always say which loop used which timing. Each renamed file is one Paperpop download in a small, readable history."
+        }
+      ]
+    },
+    {
+      "id": "paperpop-download-on-each-device",
+      "body": "The export lands in the folder your browser already uses for files — Downloads on most systems — under a name beginning with the page's own name, so you can spot it in a crowded folder. Double-clicking it opens whatever image viewer your device uses by default: Photos or Preview on a Mac, the Windows Photos app, a gallery app on a phone. Every one of those plays the loop automatically, because the looping behavior is written into the file itself, not something the viewer adds. If the loop plays too fast in one viewer and slower in another, that is the viewer rounding delays, not a defect in the file — reopen it in a second viewer or a browser tab to see the true timing. Wherever it lands, the Paperpop download plays the same way, because the looping is written into the file.",
+      "items": [
+        {
+          "body": "Dragging the file onto a browser tab is often the most faithful check, because browsers honor the delays exactly as encoded. Do this before you hand work in and the timing you saw in the tool is what your reviewer will see. A browser tab is the most faithful judge of a Paperpop download.",
+          "title": "Open it in a browser instead"
+        },
+        {
+          "body": "Phone galleries play GIFs inline in messages and in some gallery apps, but a long-press usually offers a way to view the animation full-screen. Sending it to yourself by message first is a quick way to see how a recipient will experience it. A Paperpop download travels by message as easily as a photo.",
+          "title": "On a phone"
+        },
+        {
+          "body": "The person receiving the GIF needs no software, no extension and no account. The format predates the app store era, so every operating system made in the last twenty years displays it with what is already installed.",
+          "title": "Nothing to install to view it"
+        }
+      ],
+      "title": "What opens the finished file on each device"
+    },
+    {
+      "id": "paperpop-download-vs-installed-software",
+      "body": "If your search began as a hunt for an installer, it helps to see directly what the browser approach changes. Installed pencil test software usually brings a project format, a menu system and an export dialog with dozens of options; the browser page trades that breadth for a shorter path from drawings to file. The comparison below is the honest version, including what you give up. The question it answers is simple: what does the Paperpop download skip, and what does it spare you?",
+      "items": [
+        {
+          "body": "A desktop program would add keyboard shortcuts, project files you reopen, and offline use without a connection. If you animate daily on one machine, those are real gains, and a desktop tool may eventually be worth installing. What it would not add is better timing: a hold is a hold in either world. What installation would not add is a better Paperpop download: a hold is a hold in either world.",
+          "title": "What installation would add"
+        },
+        {
+          "body": "No installer to run, no permissions to grant, no update prompts, and no leftover files to uninstall. A Paperpop export is the only thing that touches your disk, and it is a file you chose to make.",
+          "title": "What the browser approach saves you"
+        },
+        {
+          "body": "Timing is measured here in milliseconds and exported unchanged, so a hold of 400 ms in the preview is a 400 ms delay in the finished file — the numbers you set are the numbers the file carries, with no unit conversion to get wrong.",
+          "title": "Timing is exact, not approximate"
+        },
+        {
+          "body": "Students and anyone handing in one assignment are well served here: open the page, import, retime, download. Production animators shooting dozens of tests a day with rigs and layers will outgrow any browser tool, this one included — and the honest guide says so rather than pretending otherwise. For everyone else, the Paperpop download covers the assignment with far less overhead.",
+          "title": "Who each path suits"
+        }
+      ],
+      "title": "A Paperpop download compared with installing animation software"
+    },
+    {
+      "id": "after-the-paperpop-download",
+      "body": "Reviewers ask for changes, and the question that follows is almost always how to make the retimed version. Because the file carries no editing data, the second pass starts on the homepage, not in the file: re-import the same drawings, type or step in the new holds, and export again. This is why the advice throughout this guide is to note your hold values — they are the recipe, and the drawings are the ingredients. Each pass is a fresh Paperpop download, not an edit of the old file.",
+      "items": [
+        {
+          "body": "Rename or move the first file before exporting again, because the browser writes the same filename for the same page and will offer to replace it. bounce-rough and bounce-retimed in one folder is a perfectly good version history for a short assignment. Two Paperpop downloads side by side in one folder are your version history.",
+          "title": "Keeping the first version"
+        },
+        {
+          "body": "A note like 'the landing is still too quick' translates to exactly one edit: raise that frame's hold and leave the rest. Import, change the one hold, export, and the new export is a diff you can describe in one sentence. One edit, one new Paperpop download, one clear diff.",
+          "title": "Changing only what the reviewer flagged"
+        },
+        {
+          "body": "If the reviewer wants a pose redone, no re-export fixes it: edit or redraw the drawing itself, import the corrected image in place of the old frame, and keep the holds you had. Timing notes travel as hold values; drawing notes live in the drawings. Import the corrected frame and the next Paperpop download shows the fixed pose.",
+          "title": "When the change is structural"
+        }
+      ],
+      "title": "After the Paperpop download: retiming a second pass"
+    },
+    {
+      "id": "paperpop-download-limits",
+      "body": "A useful guide states what a thing cannot do. The finished file is a looping picture sequence, so it has the ceiling of that format and of the browser page that makes it. None of these limits are hidden, and each has a workable answer listed with it. The Paperpop download inherits the ceilings of the GIF format and of the browser page that makes it.",
+      "items": [
+        {
+          "body": "GIF carries no sound, so the file is silent everywhere, in every viewer. If your assignment needs sound, the picture and a separate audio file are handed in together, or the sequence is converted to a video format outside this tool. A silent Paperpop download is a property of GIF, not of this tool.",
+          "title": "No audio"
+        },
+        {
+          "body": "The export is as large as the largest frame you imported, and no larger. Photographed pages shot small will export small; shooting at full camera resolution gives the Paperpop download more detail to work with.",
+          "title": "Resolution follows your frames"
+        },
+        {
+          "body": "Each export carries exactly the frames on the page at that moment. Two different timings of the same drawings are two separate exports, not one file with options inside it.",
+          "title": "One loop, one file"
+        },
+        {
+          "body": "The import ceiling is 48 frames and the longest hold is 2000 ms, so a Paperpop download can hold a pose at most two seconds. Longer poses are better expressed by splitting the shot or trimming the pause.",
+          "title": "48 frames, 2000 ms"
+        }
+      ],
+      "title": "Limits of the Paperpop download, stated plainly"
+    },
+    {
+      "id": "why-no-settings-dialog",
+      "body": "Most export dialogs bury you in options, and a fair question is where those went. The answer is that the choices a pencil test actually needs were moved out of the export moment and into the tool itself: frame order, holds and the loop are all decided before you press the button, so the export has nothing left to ask. What reaches the file is exactly what you previewed, which is why the preview is the check rather than a settings panel. Which is why the Paperpop download never stops to question you at the button.",
+      "items": [
+        {
+          "body": "Every dialog option is a way to be wrong in a way you notice later. Collapsing the export to one button means the only variable left is timing, which is the variable the assignment is actually about. It reduces the Paperpop download to the one decision the work is about.",
+          "title": "Fewer decisions, fewer mistakes"
+        },
+        {
+          "body": "Scale, dithering, palette size, loop count — the format has room for all of them, and the tool picks sensible values so you do not have to. If a future need genuinely requires them, they belong on the tool's roadmap, not memorized by beginners today. The Paperpop download fixes those values so a beginner meets none of them.",
+          "title": "What a settings panel would hold"
+        }
+      ],
+      "title": "Why there is no settings dialog on the Paperpop download"
     },
     {
       "id": "before-you-publish",
       "title": "Checking the guide against the live tool",
-      "body": "Controls get renamed and limits get tuned, so before relying on any step here, spend one minute on the homepage confirming it still matches: the Try an example select should list Bouncing ball and blink, the export button should read Download GIF, and the import should accept up to 48 frames with holds adjustable between 20 and 2000 ms. The steps in this guide describe tested behavior on the live build — if a control has moved, trust the page and refresh your reading of this guide."
+      "body": "Controls get renamed and limits get tuned, so before relying on any step here, spend one minute on the homepage confirming it still matches: the Try an example select should list Bouncing ball and blink, the export button should read Download GIF, and the import should accept up to 48 frames with holds adjustable between 20 and 2000 ms. The Paperpop download behavior described in this guide is tested on the live build — if a control has moved, trust the page and refresh your reading of this guide. The point of the check is simple: everything you read above describes one file, one button and a handful of hold values, and none of that needs a manual to verify."
     }
   ],
   "faq": [
     {
       "question": "Does Paperpop work on my device?",
-      "answer": "It works in any modern browser, on desktop or phone. Photographing paper drawings works too — snap each drawing, import the images as frames, and set the timing as usual."
+      "answer": "It works in any modern browser, on desktop or phone. Photographing paper drawings works too — snap each drawing, import the images as frames, and set the timing as usual. The Paperpop download itself is just a GIF file your browser saves."
     },
     {
       "question": "Do my drawings get uploaded anywhere?",
@@ -130,7 +320,7 @@
     },
     {
       "question": "Does it cost anything or require an account?",
-      "answer": "No. Using Paperpop costs nothing and needs no account — you can import, retime and download anonymously, as many times as you like."
+      "answer": "No. Using Paperpop costs nothing and needs no account — you can import, retime and download anonymously, as many times as you like. Every Paperpop download is free, anonymous and unlimited."
     }
   ]
 }
