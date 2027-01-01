@@ -52,7 +52,7 @@
     {
       "id": "export-limits",
       "title": "The GIF you take away",
-      "body": "The download is a looping GIF that preserves your frame order and every hold time you set, and no watermark is added. Open it and use it right away — nothing to install.",
+      "body": "The download is a looping GIF that preserves your frame order and every hold time you set, and no watermark is added. Open it and use it right away — nothing to install. The [download guide](/guides/paperpop-download/) covers color, file size and what is inside the file in depth.",
       "items": [
         {
           "title": "Up to 256 colors",
@@ -64,24 +64,14 @@
         },
         {
           "title": "Size and blanks",
-          "body": "The canvas matches your first drawing, longest edge capped at 1280 pixels; blank frames are kept, never merged."
-        },
-        {
-          "title": "Encoding",
-          "body": "Frames are encoded in your browser with [gifenc](https://github.com/mattdesl/gifenc), an open-source GIF encoder."
+          "body": "The canvas matches your first drawing, longest edge capped at 1280 pixels; blank frames are kept, never merged. Frames are encoded in your browser with [gifenc](https://github.com/mattdesl/gifenc), an open-source GIF encoder."
         }
       ]
     },
     {
       "id": "independent",
       "title": "An independent tool",
-      "body": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher, whose PaperPop animation studio is described on [its official page](https://creatureartteacher.com/paperpop/). If a result looks wrong or a format is missing, write through [the contact form](/contact/).",
-      "items": [
-        {
-          "title": "For the classroom",
-          "body": "The finished GIF is yours to submit or share, with no mark from this site on it."
-        }
-      ]
+      "body": "Paperpop is an independent site run by its owner and is not affiliated with Creature Art Teacher, whose PaperPop animation studio is described on [its official page](https://creatureartteacher.com/paperpop/). If a result looks wrong or a format is missing, write through [the contact form](/contact/). The finished GIF is yours to submit or share, with no mark from this site on it."
     },
     {
       "id": "try-it",
@@ -109,14 +99,6 @@
     {
       "question": "How do I report a result that looks wrong?",
       "answer": "Write through the contact form. Include the number of frames, the hold values you set, and what you expected to see."
-    },
-    {
-      "question": "Do I need to install an app?",
-      "answer": "No. Paperpop runs right in a browser tab — open the page and start."
-    },
-    {
-      "question": "What do I download here?",
-      "answer": "Your looping GIF file — the finished pencil test saved with the Download GIF button."
     }
   ],
   "schema": {
