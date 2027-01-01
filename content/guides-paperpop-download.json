@@ -116,8 +116,24 @@
     {
       "id": "what-the-file-contains",
       "title": "What the exported file actually contains",
-      "body": "The file the Download GIF button hands you is an ordinary GIF, the same format messaging apps, image viewers and browsers have shown since CompuServe introduced it in 1987. That choice is deliberate: because the format is everywhere, the file you take away plays on practically any device with no player to install, which is exactly what a pencil test needs — something a teammate or a teacher can open by double-clicking. Inside the file, your sequence is stored as the frames you imported, in the order you dragged them, and the hold you gave each drawing is written as that frame's delay, so the timing you judged on the page is the timing the file carries. The export loops, so anyone who opens it sees the action repeat the way your loop previewed. Nothing is watermarked and nothing else is added; the pixels are your drawings. In short, the Paperpop download hands you a standard GIF with your timing baked in.",
+      "body": "The file the Download GIF button hands you is an ordinary GIF — the same format messaging apps, image viewers and browsers have shown since CompuServe introduced it in 1987. That choice is deliberate, and here is what it means for the file you take away:",
       "items": [
+        {
+          "title": "Plays practically anywhere",
+          "body": "No player to install: a teammate or a teacher opens the file by double-clicking, which is exactly what a pencil test needs."
+        },
+        {
+          "title": "Your frames, your order",
+          "body": "The sequence is stored as the frames you imported, in the order you dragged them."
+        },
+        {
+          "title": "Your timing, baked in",
+          "body": "The hold you gave each drawing is written as that frame's delay, so the timing you judged on the page is the timing the file carries."
+        },
+        {
+          "title": "It loops, and nothing is added",
+          "body": "Anyone who opens it sees the action repeat the way your loop previewed. Nothing is watermarked and nothing else is added; the pixels are your drawings. In short, the Paperpop download hands you a standard GIF with your timing baked in."
+        },
         {
           "title": "Color: what survives the format",
           "body": "GIF stores each frame with a palette of at most 256 colors, chosen from that frame's pixels. Crisp black line work on paper-white, the typical pencil test, converts cleanly. Soft gradients, colored pencil shading or photographic backgrounds can band slightly, because the format has to approximate a continuous tone with a fixed set of colors. If your drawings use graded tone, check the reopened file rather than trusting the preview alone. Crisp line work converts cleanly, which is why most Paperpop download exports look exactly like the drawings."
