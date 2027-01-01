@@ -14,7 +14,7 @@ _(none yet)_
 _(none yet)_
 
 ## Product decisions
-_(none yet)_
+- 2026-12-31 · Paperpop 是全免费工具：无付费卡挂载、无 /pricing 路由、无定价合约，billing 关闭（publicSalesAllowed: false）。涉及付费卡统计或套餐信任展示的转化检查条目不适用，需待站主决定收费并接入收款后再做。 — why: 避免以后重复尝试给一个未收费站点补付费转化埋点或套餐展示。 (from dijiang:turn_06527a8526264e09a7e4)
 
 ## Open issues
 - 2026-12-27 · 生产 Worker paperpop 缺 DB 绑定导致 /api/_site/events 写不进 shipsite_events；wrangler.toml 已声明 [env.production] DB→paperpop-prod(64da52d1-1fde-4b78-9d63-056a7a225131)，绑定随业主批准的下次生产部署生效，部署后需核验 settings 里出现 DB 且有真实 page_view 落库。 — why: 2026-12-19 修复：preview/dev 已验证 204 且恰好落一行；生产 Worker settings 仅有 ASSETS/NEXT_PUBLIC_SITE_URL/SHIPSITE_ENVIRONMENT，prod 库已有表结构（181 条旧事件），非缺库非 schema 缺陷。 (from run_00d1983b-2e9)

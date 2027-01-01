@@ -40,7 +40,9 @@ export default function GuidePaperpopDownloadPage({ content, config }: NativeRou
           line={
             <>
               Everything this guide describes happens on the homepage — no install, no account, nothing leaves your
-              device. Questions about your exported GIF, or something here out of date?{" "}
+              device. Wondering whether Paperpop is an app you install?{" "}
+              <a href="/guides/paperpop-app/">Read the Paperpop app guide</a>. Questions about your exported GIF, or
+              something here out of date?{" "}
               <a href="/contact/">Tell us on the contact page</a>.
             </>
           }
