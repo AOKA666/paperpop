@@ -164,6 +164,17 @@
       "navLabel": "Paperpop download guide",
       "lastModified": "2026-12-23",
       "canonical": "/guides/paperpop-download/"
+    },
+    {
+      "path": "/guides/paperpop-app/",
+      "contentKey": "guides-paperpop-app",
+      "role": "guide",
+      "title": "Paperpop App: No Install Needed — It Works in Your Browser",
+      "description": "Paperpop is a web app: open it in your browser on phone or computer, no download or install needed. Learn how to start a pencil test and export a looping GIF.",
+      "index": true,
+      "navLabel": "Paperpop app",
+      "lastModified": "2027-01-01",
+      "canonical": "/guides/paperpop-app/"
     }
   ],
   "nav": [
@@ -174,6 +185,10 @@
     {
       "label": "Paperpop download guide",
       "href": "/guides/paperpop-download/"
+    },
+    {
+      "label": "Paperpop app",
+      "href": "/guides/paperpop-app/"
     }
   ],
   "navGroups": [],

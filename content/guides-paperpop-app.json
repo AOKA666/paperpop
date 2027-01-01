@@ -1,0 +1,153 @@
+{
+  "title": "Paperpop App: No Install Needed — It Works in Your Browser",
+  "description": "Paperpop is a web app: open it in your browser on phone or computer, no download or install needed. Learn how to start a pencil test and export a looping GIF.",
+  "h1": "Paperpop App: It Runs in Your Browser",
+  "heroText": "Paperpop is a web app: it opens in your browser, and there is nothing to download or install before you use it. This guide answers what the paperpop app actually is, shows it working on both phone and computer, and walks you through a full pencil test — importing drawings, setting holds, previewing the loop and exporting a GIF.",
+  "ctas": [
+    {
+      "label": "Open Paperpop in your browser",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See what the GIF export includes",
+      "href": "/guides/paperpop-download/"
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-it-is",
+      "title": "What the Paperpop app is",
+      "body": "The Paperpop app is a web app for making pencil tests from finished drawings. A pencil test is the timing check animators do before committing to cleanup: you line up your drawings, decide how long each one holds on screen, and watch the motion as a loop. Paperpop does exactly that job and nothing else.\n\nBecause it is a web app, the whole tool lives on a single page. Open the homepage and the pencil test maker is already there: import your PNG, JPEG or WebP frames, drag them into order, set holds, play, and press Download GIF. There is no installer to run, no app store listing, no account to create and no plugin to trust. If you can view a web page, you can run the tool — and you can close the tab when you are done, leaving nothing behind on your device except the GIF you chose to save.\n\nThat shape suits the moment you actually need it: an assignment is nearly due, you suspect one pose flashes past too fast, and you want an answer in the next few minutes without installing desktop animation software. The paperpop app answers that need in the browser, anonymously, on whatever device is in front of you."
+    },
+    {
+      "id": "phone-and-desktop",
+      "title": "Phone and computer: one tool, both places",
+      "body": "The same page serves both. On a phone, open the homepage in a mobile browser — Safari, Chrome, Firefox or whatever you already use — and you get the full tool: import frames, preview frames, adjust holds and export the looping GIF. Nothing is held back as a stripped-down mobile view. This matters for the common student situation: your drawings are photographed pages sitting in your camera roll, the phone is the device they live on, and the mobile browser can do the entire job from there.\n\nOn a desktop or laptop, the identical tool runs in any modern browser. You point it at the same files, use the same controls and produce the same export. If you photographed drawings on your phone and prefer to time them at a desk, transfer the images to the computer and open the homepage there — the paperpop app has no separate desktop build to install, because the browser page is the build.\n\nWhat changes between devices is only comfort: dragging frame order is easier with a mouse, and a larger preview makes long holds easier to judge. What never changes is the workflow, the default timing, the export, and the fact that your drawings stay on the device while you work.",
+      "items": [
+        {
+          "title": "On a phone",
+          "body": "Open the homepage in your mobile browser, import drawings straight from your device, reorder the frames with touch, adjust holds with the steppers, watch the preview, and press Download GIF. The entire core job — from first frame to saved looping GIF — completes on the phone without any install step."
+        },
+        {
+          "title": "On a computer",
+          "body": "Open the same homepage in any modern desktop browser. You get the same import formats (PNG, JPEG, WebP), the same hold range, the same preview and the same export button. Desktop is simply the more comfortable seat for the same work, not a different product."
+        }
+      ]
+    },
+    {
+      "id": "step-by-step",
+      "title": "The whole flow, start to finish",
+      "body": "Here is the complete run through the paperpop app, in the order you will actually use it. Nothing here needs an account, and the sequence is the same on phone and desktop. One working example — a six-frame ball drop — is worked through in full just below the tool, with the settings used and the checks that confirm the result.",
+      "items": [
+        {
+          "title": "1. Open the homepage",
+          "body": "Go to the Paperpop homepage. The tool is already loaded and waiting — there is no start screen, sign-in or setup. Everything you need for a pencil test lives on that one page."
+        },
+        {
+          "title": "2. Import your drawings",
+          "body": "Import 2 to 48 frames as PNG, JPEG or WebP files. Photographed sketchbook pages saved as JPEGs work the same way as exported PNGs. If you would rather see the mechanics first, load the bouncing ball example and it fills the timeline with a ready-made sequence you can retime immediately."
+        },
+        {
+          "title": "3. Reorder the frames",
+          "body": "Import order is not play order. Drag the frames into the sequence you intend, because every later judgment — the preview, the holds, the exported GIF — follows the frame order you set here. A timing problem is sometimes really a sequencing problem, so fix the order before you touch timing."
+        },
+        {
+          "title": "4. Set the holds",
+          "body": "Each frame defaults to a 100 ms hold, meaning that drawing stays on screen for one hundred milliseconds before the next appears. Adjust any frame between 20 and 2000 ms. The hold is the entire timing model of the paperpop app: no keyframes, no layers, just how long each drawing sits. Change only the holds that bother you when you watch the loop."
+        },
+        {
+          "title": "5. Preview the loop",
+          "body": "Press play and watch the loop run. This is where a pencil test earns its keep: poses that flash past, holds that drag, and gaps where an in-between drawing is missing all show up immediately. Adjust a hold, play again, and repeat — two or three rounds usually settles a short assignment."
+        },
+        {
+          "title": "6. Export the GIF",
+          "body": "When the timing reads right, press Download GIF. The looping GIF preserves your frame order and every hold value exactly as set, and it carries no watermark. That file — not a program, not a project file — is the one download this app produces."
+        }
+      ]
+    },
+    {
+      "id": "the-only-download",
+      "title": "The only download is your export",
+      "body": "It is worth being precise about downloads here, because the phrase can mean two different things. There is no Paperpop download in the software sense — no installer, no executable, nothing added to your applications folder or home screen. The only file the paperpop app ever puts on your device is the looping GIF you press Download GIF to save, and even that is generated in your browser rather than fetched from anywhere.\n\nThe same is true in the other direction: your drawings are not uploaded to a server. Import, ordering, hold adjustments, the preview and the GIF encoding all happen locally on your device. Close the tab and the tool is gone, with nothing to uninstall and nothing left in the cloud. If keeping images local is the reason you chose a browser tool at all, the privacy page (see /privacy/) describes the access requirements and handling plainly, and the download guide at /guides/paperpop-download/ details what the GIF export includes, frame by frame.\n\nNo account sits in the middle of this either. You arrive anonymous, do the work, and leave with a file — no registration, no email, no sign-in wall anywhere in the flow."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a six-frame ball drop, checked",
+      "body": "Here is a real pass through the tool, with actual inputs, settings and verification, so you can reproduce it exactly. The drawings: six frames of a ball dropping and bouncing — anticipation, three falling positions, a squashed contact pose where the ball meets the ground, and a rising rebound. The suspicion: the contact pose vanishes too fast to read.",
+      "items": [
+        {
+          "title": "Input and import",
+          "body": "Six files — ball-01.png through ball-06.png — imported in one go, well inside the 2-to-48 frame limit. First action after import: drag them into drop order, because the files arrived alphabetically and the contact pose (ball-05) needs to sit fifth, which it already does. Play once at the default holds: everything at 100 ms. Watching it, the contact pose does read as a blink — the squashed drawing is gone almost before it appears."
+        },
+        {
+          "title": "The settings change",
+          "body": "One edit, one frame: ball-05's hold goes from 100 ms to 400 ms using the hold stepper, inside the 20–2000 ms range. Every other frame stays at the 100 ms default. Play again: the ball now visibly hits the ground and holds a beat before the rebound, which reads as weight rather than a smear."
+        },
+        {
+          "title": "The alternative timing",
+          "body": "Set the same landing frame to 250 ms and play a third time. Two timings of the same six drawings are now on record: 400 ms gives a heavier, slower landing; 250 ms keeps the bounce livelier while still letting the contact read. The paperpop app makes both versions cheap to compare, which is the comparison static pages cannot give you."
+        },
+        {
+          "title": "Output and verification",
+          "body": "Choose 400 ms, press Download GIF, and verify the result instead of trusting the button. Three checks on the reopened file: the contact pose sits visibly longer than the other frames; the play order matches the strip; and the loop returns seamlessly to frame one. If the file passes all three, it is finished — a watermark-free looping GIF ready to hand in, produced anonymously with nothing uploaded."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "If something looks off",
+      "body": "Most problems in a first session have small, local causes. Check these before assuming the tool failed, and remember that the paperpop app shows real status and error reasons rather than failing silently — if an import is rejected, it says why.",
+      "items": [
+        {
+          "title": "The motion looks wrong but the holds feel right",
+          "body": "Check the frame order first. A sequence played out of order can make good timing look broken, and you might retime a sequencing mistake. Drag frames into play order, then judge the preview again before changing any hold."
+        },
+        {
+          "title": "The preview and the saved GIF differ slightly",
+          "body": "Trust the downloaded file as the record. Holds are encoded as real GIF delays, but some players round very short holds, so a 20 ms hold may sit longer in certain viewers than in the preview. Reopen the file in a second viewer to see what actually survived."
+        },
+        {
+          "title": "Smooth shading looks banded in the export",
+          "body": "GIF stores at most 256 colors, so soft gradients and smooth pencil shading can shift or band slightly. Line drawings and flat fills — the usual pencil test case — are unaffected. If a graded background matters to you, check it in the reopened file before handing it in."
+        },
+        {
+          "title": "The import will not accept my frames",
+          "body": "Confirm the files are PNG, JPEG or WebP and that you are within the 2-to-48 frame range. For longer sequences, split the action: time and export the first half, then the second. Two correct looping GIFs beat one overstuffed file."
+        }
+      ]
+    },
+    {
+      "id": "versus-desktop-software",
+      "title": "How this differs from desktop animation software",
+      "body": "If you have looked at desktop animation packages to solve this, the difference is not a feature list — it is what stands between you and the job. Desktop software asks for an installation first: a download, an installer, disk space, and often an account before the first project opens. The paperpop app asks for a URL. The gap between deciding to check your timing and watching your first loop is one page load.\n\nThe second difference is identity. Desktop tools typically tie work to a registered account; here there is no account or registration at all. The entire core job — import, reorder, hold, preview, export — completes anonymously in the browser, start to finish.\n\nThe third difference is where your images live. Desktop software keeps projects on your machine too, but web-based animation tools that run timing in the cloud usually upload your drawings to a server to process them. Paperpop processes locally: your drawings stay on your device through the whole session, and the privacy page (/privacy/) spells out what that means in practice.\n\nWhat desktop software still wins, honestly stated: full animation suites offer drawing, layers, keyframe curves, sound and video output that Paperpop deliberately does not attempt. If the job is a finished film, use the suite. If the job is judging whether a landing pose holds long enough — the question that comes up right before every assignment is due — the paperpop app answers it faster than a suite can open."
+    },
+    {
+      "id": "start-now",
+      "title": "Start now, in the same tab",
+      "body": "The fastest way to understand the paperpop app is to use it. Open the homepage tool, load the bouncing ball example, change one hold and play — that single round trip teaches more than any description. When you are ready to commit your own drawings, import them, set the holds that bother you, preview the loop and press Download GIF. Nothing to install, nothing to sign up for, and your only download is the GIF you chose to keep."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything to use the Paperpop app?",
+      "answer": "No. Paperpop is a web app: open the homepage in any modern browser on phone or computer and the tool is ready. There is no installer, no app store download and no plugin."
+    },
+    {
+      "question": "Does the Paperpop app work on a phone?",
+      "answer": "Yes. Open the homepage in a mobile browser and you get the full tool: import frames, preview them, adjust holds and export the looping GIF, all from the phone."
+    },
+    {
+      "question": "Do I need an account or registration?",
+      "answer": "No. There is no account, no registration and no login wall. You arrive anonymous, complete the whole job in the browser, and leave with your GIF."
+    },
+    {
+      "question": "Are my drawings uploaded to a server?",
+      "answer": "No. Import, ordering, timing, preview and GIF encoding all happen locally on your device; your drawings are not uploaded. The /privacy/ page describes the handling in detail."
+    },
+    {
+      "question": "Is the exported GIF watermarked?",
+      "answer": "No. The Download GIF button saves a looping GIF that carries your frame order and holds exactly as set, with no watermark added. For a frame-by-frame look at what the export includes, see /guides/paperpop-download/."
+    }
+  ]
+}
