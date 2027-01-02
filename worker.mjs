@@ -38,6 +38,8 @@ const MEASUREMENT_SCRIPT_HOSTS = [
   "https://www.clarity.ms", "https://*.clarity.ms",
   "https://static.cloudflareinsights.com",
   "https://plausible.io",
+  // This site's Plausible is proxied through the owner's reporting host.
+  "https://plausible.shipsolo.io",
 ];
 const MEASUREMENT_CONNECT_HOSTS = [
   ...MEASUREMENT_SCRIPT_HOSTS,
@@ -211,7 +213,17 @@ async function handleEvents(request, env) {
     body = null;
   }
   const name = typeof body?.name === "string" ? body.name.slice(0, 64) : "";
-  if (!env.DB || !name) return new Response(null, { status: 204 });
+  if (!name) return new Response(null, { status: 400 });
+  // The writer fails explicitly when the event storage binding is absent:
+  // analytics never borrows BILLING_DB, a preview database or another site's
+  // database. Shipping or verifying the binding stays with deployment.
+  if (!env.DB) {
+    console.warn("events-storage-unavailable: refusing to store without the DB binding");
+    return new Response(JSON.stringify({ error: "event_storage_unavailable" }), {
+      status: 503,
+      headers: { "content-type": "application/json; charset=utf-8", "cache-control": "no-store" },
+    });
+  }
   // Server-only funnel events are written by the Worker's own code
   // (checkout route, verified payment webhook), never by a browser: refuse
   // them here so a page-claimed payment is never stored (owner-accounts).
@@ -228,6 +240,16 @@ async function handleEvents(request, env) {
   const props = { ...rawProps };
   for (const k of Object.keys(props)) {
     if (/sid|attempt|checkout|reference/i.test(k)) delete props[k];
+  }
+  // Server markers come from the deployment only: a browser-supplied commit
+  // sha can never label a stored event, and a browser-supplied version id is
+  // kept only when it is the kit's ver_ build marker. Never inferred from
+  // time, branch or request; omitted when the deployment names none.
+  delete props.site_commit_sha;
+  if (typeof props.site_version_id !== "string" || !/^ver_[A-Za-z0-9_.-]{1,124}$/.test(props.site_version_id)) {
+    delete props.site_version_id;
+    const deployed = typeof env.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION : "";
+    if (/^ver_[A-Za-z0-9_.-]{1,124}$/.test(deployed)) props.site_version_id = deployed;
   }
   try {
     await env.DB
