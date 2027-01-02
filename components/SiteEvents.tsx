@@ -14,7 +14,32 @@ import { installShipsiteFunnel } from "../lib/shipsite-funnel";
 import { TOOL_FRAME, toolState, toolStep, type ToolRun } from "../lib/shipsite-steps";
 
 import { installFileChecks } from "../lib/shipsite-file-check";
-import { serverFileTools } from "../lib/shipsite-measure-mode";
+import measurementMode, { serverFileTools } from "../lib/shipsite-measure-mode";
+import analyticsTags from "../lib/site-config.json";
+
+// Missing public tags load on production only, straight from the built page
+// (no settings API or database needed). The existing GA4 keeps its own
+// loader; document.createElement("script") is used only for missing vendors.
+let tagsTried = false;
+function loadProductionTags(): void {
+  const w = window as any;
+  if (tagsTried || process.env.NEXT_PUBLIC_BUILD_ENV !== "production") return;
+  if (measurementMode === "none") { tagsTried = true; return; }
+  // In "session" mode nothing loads before the visitor agrees; a later call
+  // (after the consent event) still loads the missing tag.
+  if (measurementMode === "session" && !mayReport()) return;
+  tagsTried = true;
+  const gtm = (analyticsTags as { analyticsTags?: { gtm?: string } }).analyticsTags?.gtm ?? "";
+  if (/^GTM-[A-Z0-9]+$/.test(gtm) && !w.__shipsiteGtmLoaded) {
+    w.__shipsiteGtmLoaded = true;
+    w.dataLayer = w.dataLayer || [];
+    w.dataLayer.push({ "gtm.start": Date.now(), event: "gtm.js" });
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtm.js?id=${encodeURIComponent(gtm)}`;
+    document.head.appendChild(script);
+  }
+}
 
 function watch(): void {
   const w = window as any;
@@ -183,7 +208,7 @@ function failureHint(kind: "PAY"|"AUTH"|"APP", root: Element) {
 export function SiteEvents(): null {
   const path = usePathname();
   useEffect(() => { watch(); }, []);
-  useEffect(() => { pageView(); }, [path]);
+  useEffect(() => { pageView(); loadProductionTags(); }, [path]);
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const kind = params.get("checkout")==="failed" ? "PAY" : ["login","auth"].some(key=>params.get(key)==="failed") ? "AUTH" : null;
