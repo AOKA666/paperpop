@@ -251,6 +251,14 @@ async function handleEvents(request, env) {
     const deployed = typeof env.SHIPSITE_EVENT_VERSION === "string" ? env.SHIPSITE_EVENT_VERSION : "";
     if (/^ver_[A-Za-z0-9_.-]{1,124}$/.test(deployed)) props.site_version_id = deployed;
   }
+  // Without a validated build marker, label the row with the trusted
+  // deployment commit (the immutable 40-hex lowercase sha the Worker's own
+  // environment names), never anything the browser sent, and omit both
+  // markers when the deployment names none.
+  if (!props.site_version_id) {
+    const commit = typeof env.SHIPSITE_COMMIT_SHA === "string" ? env.SHIPSITE_COMMIT_SHA.trim().toLowerCase() : "";
+    if (/^[0-9a-f]{40}$/.test(commit)) props.site_commit_sha = commit;
+  }
   try {
     await env.DB
       .prepare("INSERT INTO shipsite_events (name, path, props, ts) VALUES (?, ?, ?, ?)")
