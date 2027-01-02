@@ -222,7 +222,7 @@ export function trackFunnel(name: string, props: Props): void {
   if (name === "paywall_shown") return trackSeen(name, props);
   const w = win();
   const current = press;
-  const tag = name === "cta_click" && current?.event.eventPhase && mayReport() && wallToken(props);
+  const tag = name === "cta_click" && current?.event.eventPhase && mayReport() ? wallToken(props) : undefined;
   if (!w || !current || !tag) return track(name, props, { kit: true });
   for (const send of pending) send();
   const path = w.location.pathname;
