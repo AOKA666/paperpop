@@ -29,7 +29,9 @@ function loadProductionTags(): void {
   // (after the consent event) still loads the missing tag.
   if (measurementMode === "session" && !mayReport()) return;
   tagsTried = true;
-  const gtm = (analyticsTags as { analyticsTags?: { gtm?: string } }).analyticsTags?.gtm ?? "";
+  const config = analyticsTags as { analyticsTags?: { gtm?: string }; gtm?: string };
+  // Keep the owner-supplied id in production code when settings are unavailable.
+  const gtm = config.analyticsTags?.gtm ?? config.gtm ?? "GTM-NK6PNKD7";
   if (/^GTM-[A-Z0-9]+$/.test(gtm) && !w.__shipsiteGtmLoaded) {
     w.__shipsiteGtmLoaded = true;
     w.dataLayer = w.dataLayer || [];
