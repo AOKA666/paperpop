@@ -359,8 +359,13 @@ export function track(name: string, props: Readonly<Record<string, unknown>> = {
     if (build) versions.add(build);
   } catch { /* static bundles without process */ }
   const selector = 'meta[name="shipsite-version"]';
-  const markers = w.document?.querySelectorAll?.(selector) ?? [w.document?.querySelector?.(selector)];
-  for (const marker of markers) if (marker?.content) versions.add(marker.content);
+  const markers = Array.from(w.document?.querySelectorAll?.(selector) ?? []);
+  const single = w.document?.querySelector?.(selector);
+  if (single) markers.push(single);
+  for (const marker of markers) {
+    const content = (marker as { content?: unknown } | null)?.content;
+    if (typeof content === "string" && content) versions.add(content);
+  }
   const version = versions.size === 1 ? versions.values().next().value : undefined;
   // Some deployed Workers take the first 12 properties before validating them.
   // Put attribution and exclusion fields ahead of optional tool details, only
