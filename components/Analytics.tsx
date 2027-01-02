@@ -34,7 +34,11 @@ export default function Analytics() {
       document.head.appendChild(script);
     }
 
-    const { ga4, gtm, clarity, cloudflare, plausible } = tags;
+    // Shipsite manages no lib/site-config.json here: when the settings file
+    // carries no public GTM id, keep the owner-supplied id in production code
+    // so the tag still loads (production only, never in preview builds).
+    const { ga4, clarity, cloudflare, plausible } = tags;
+    const gtm = tags.gtm || "GTM-NK6PNKD7";
     if (ga4) {
       load(`https://www.googletagmanager.com/gtag/js?id=${ga4}`, () => {
         window.dataLayer = window.dataLayer || [];
